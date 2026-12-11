@@ -40,7 +40,11 @@ const assert = require('node:assert/strict');
  await page.waitForURL('**/apps/pixelprep/');
  assert(await page.getByRole('heading',{name:'PixelPrep',level:1}).isVisible());
  assert(await page.getByText('In development',{exact:true}).isVisible());
- for(const width of [390,1440]){
+ assert.equal(await page.getByRole('heading',{name:'About PixelPrep'}).count(),1);
+ assert.equal(await page.getByRole('heading',{name:'Support for PixelPrep'}).count(),1);
+ assert.equal(await page.locator('.app-gallery,.app-store-button,.app-faq').count(),0);
+ assert.equal(await page.getByRole('navigation',{name:'Application legal documents'}).count(),0);
+ for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:900});
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
