@@ -63,7 +63,7 @@ const assert = require('node:assert/strict');
  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/manrope/i.test(f.family))),'Expected both web fonts loaded');
  await page.reload(); await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  await page.keyboard.press('Tab'); assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
- await page.keyboard.press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
+ await page.keyboard.press('Enter'); await page.waitForFunction(()=>document.activeElement?.id==='main'&&location.hash==='#main',null,{timeout:5000}); assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
  assert.deepEqual(errors,[]);
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
