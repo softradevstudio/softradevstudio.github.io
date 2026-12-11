@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 @media(max-width:900px){.company-hero-grid,.company-product{grid-template-columns:1fr}.company-art{max-width:440px}.company-three{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-nav .company-desktop-nav{display:none}.company-mobile-menu{display:block}}
 @media(max-width:640px){.company-two,.company-three,.company-footer-grid{grid-template-columns:1fr}.company-product{padding:16px}.company-mobile-menu nav{width:auto}.company-hero-grid{gap:24px}}
 
-.app-landing{--app-brand:var(--studio-accent);--studio-accent:var(--app-safe-accent,#3455f5)}
+.app-landing{--studio-accent:var(--app-safe-accent,#3455f5)}
 [data-theme=dark] .app-landing{--studio-accent:#a5b4fc}
 .app-breadcrumb{padding-top:24px;color:var(--studio-muted);font-size:14px}
 .app-breadcrumb a{text-decoration:underline}
@@ -76,7 +76,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 .app-tagline{font-size:clamp(22px,3vw,32px);font-weight:650;line-height:1.3;margin-bottom:16px}
 .app-hero-copy .studio-actions{margin-top:28px}
 .app-identity{display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--studio-surface);border:1px solid var(--studio-line);border-radius:32px;padding:clamp(24px,5vw,64px);text-align:center}
-.app-monogram{display:grid;place-items:center;width:120px;height:120px;border-radius:32px;background:var(--studio-soft);color:var(--studio-accent);font-size:64px;font-weight:800}
+.app-monogram{display:grid;place-items:center;width:120px;height:120px;border-radius:32px;background:var(--app-brand);color:var(--app-on-brand);font-size:64px;font-weight:800}
 .app-identity-name{font-size:28px;font-weight:750}
 .app-brand-image{object-fit:contain;max-width:100%;height:auto}
 .app-store-button{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;border-radius:10px;background:var(--studio-ink);color:var(--studio-bg);font-weight:650}
