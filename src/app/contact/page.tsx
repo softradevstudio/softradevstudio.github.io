@@ -1,4 +1,5 @@
 import {staticMetadata} from '@/lib/seo';
-export const metadata=staticMetadata("/contact/");
-import {Contact} from '@/components/company/sections';
-export default function ContactPage(){return <><div className="studio-container company-page-title"><h1>Contact us</h1></div><Contact/></>;}
+import {Container} from '@/components/ui/primitives';
+import {company} from '@/config/company';
+export const metadata=staticMetadata('/contact/');
+export default function ContactPage(){return <div className="studio-inner"><Container><section className="inner-hero"><span className="company-kicker">02 / Get in touch</span><h1>Contact us</h1><p className="inner-lead">Good ideas start with a conversation. Questions, feedback or support? We would like to hear from you.</p></section><div className="inner-split inner-contact"><section className="inner-panel"><span className="company-kicker">Email support</span><h2>Talk to the studio.</h2><p>For application support and general feedback, contact us directly by email.</p><a className="studio-button" href={'mailto:'+company.support}>Email the studio</a><p className="company-email">{company.support}</p></section><section className="inner-panel"><span className="company-kicker">Development</span><h2>Find us on GitHub.</h2><p>Explore our studio profile and public projects.</p><a className="studio-button secondary" href={company.github}>Visit GitHub</a></section></div></Container></div>}

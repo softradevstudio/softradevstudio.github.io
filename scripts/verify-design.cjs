@@ -78,6 +78,29 @@ const assert = require('node:assert/strict');
    console.log('PASS PixelPrep',width,theme);
   }
  }
+ for(const [route,label] of [['/about/','about'],['/contact/','contact'],['/legal/','legal'],['/404.html','404']]){
+  await page.goto('http://127.0.0.1:8765'+route);
+  assert.equal(await page.locator('h1').count(),1);
+  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+  for(const width of [320,390,768,1440]){
+   await page.setViewportSize({width,height:900});
+   for(const theme of ['light','dark']){
+    const toggle=page.getByRole('button',{name:'Dark mode'});
+    if((await toggle.getAttribute('aria-pressed'))!==String(theme==='dark'))await toggle.click();
+    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const audit=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
+    assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+    await page.screenshot({path:'design-screenshots/m5-'+label+'-'+width+'-'+theme+'.png',fullPage:true});
+    console.log('PASS M5',label,width,theme);
+   }
+  }
+ }
+ await page.goto('http://127.0.0.1:8765/contact/');
+ assert.equal(await page.getByRole('link',{name:'Email the studio',exact:true}).getAttribute('href'),'mailto:softradevstudio.support@gmail.com');
+ await page.goto('http://127.0.0.1:8765/404.html');
+ await page.getByRole('link',{name:'Back to home',exact:true}).click();
+ await page.waitForURL('http://127.0.0.1:8765/');
  await page.goto('http://127.0.0.1:8765/');
  await page.evaluate(()=>document.fonts.ready);
  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/space.?grotesk/i.test(f.family))),'Expected both web fonts loaded');

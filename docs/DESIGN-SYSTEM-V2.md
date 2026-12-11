@@ -6,3 +6,5 @@ Tokens in src/styles/tokens.css define semantic surfaces, contrast, gradient, sh
 HomeV2 uses scoped CSS, original inline SVG conceptual device artwork, an asymmetrical registry-driven product grid, editorial studio story, principles and contact. No actual app screenshots are implied. Decorative artwork is hidden from assistive technology, and motion respects reduced-motion preferences. No new dependencies or external assets. Shared navigation and other routes remain for later milestones.
 
 Milestone 3 refinement: original layered SVG ribbon and conceptual device, compact editorial rhythm, elevated navigation and footer, explicit header/main stacking isolation. Existing mobile navigation click tests remain unchanged. Artwork is vector illustration, not a photorealistic render.
+
+M5: shared editorial inner-page heroes, original studio vector artwork, contact panels, approved-document directory and 404 recovery composition. Compact icon controls preserve accessible names and native details navigation; footer uses a compact mobile grid. Browser suite captures 32 additional inner-page layouts. Final brand assets remain M6.
