@@ -7,4 +7,4 @@ Only after owner supplies exact authorized seller line, add public/app-ads.txt a
 
 Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential audits per page, median performance >=90 and every accessibility, SEO and best-practices score >=90. Retain all ten raw reports and summary; no cherry-picking or threshold reductions.
 
-Font display uses optional to avoid late text repaint on slow first visits; retain self-hosted fonts and preloads. Verify visual appearance and LCP in CI. This is a measured hypothesis, not a guaranteed improvement.
+Font display uses swap; optional was tested but did not improve median performance.
