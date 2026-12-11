@@ -114,3 +114,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 @media(hover:hover) and (pointer:fine){.studio-card:hover{transform:translateY(-3px);border-color:var(--studio-accent)}.studio-button:hover{transform:translateY(-2px);box-shadow:var(--studio-shadow)}}
 @media(max-width:768px){.studio-bento>* ,.studio-bento>.studio-featured{grid-column:1/-1}.studio-float{animation:none}}
 @media(prefers-reduced-motion:reduce){.studio-float{animation:none!important}.studio-card:hover,.studio-button:hover,.studio-button:active{transform:none}}
+
+/* Explicit stacking order: skip link > header and menu > main artwork. */
+.studio-header{position:relative;z-index:30;background:none;backdrop-filter:none;border:0;padding-block:18px}
+.studio-header .studio-nav{position:relative;padding:10px 18px;border:1px solid var(--studio-line);border-radius:22px;background:var(--studio-surface);box-shadow:var(--studio-shadow)}
+.studio-header .company-desktop-nav{gap:22px}
+.studio-header .company-desktop-nav a:hover{color:var(--studio-accent)}
+.company-mobile-menu nav{z-index:40;box-shadow:var(--studio-shadow);padding:14px}
+#main{position:relative;z-index:0;isolation:isolate}
+.studio-skip{z-index:100}
+.studio-footer{padding-block:48px 28px;background:radial-gradient(ellipse at 15% 0%,#5268ff18,transparent 55%),var(--studio-surface)}
+.company-footer-grid{gap:32px}
+@media(max-width:480px){.studio-header .studio-nav{padding:10px;gap:8px}.studio-header .studio-brand{font-size:17px;gap:6px}.studio-header .studio-brand svg{width:30px;height:30px}.company-nav-actions{gap:6px}}
