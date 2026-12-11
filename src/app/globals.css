@@ -28,3 +28,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 .studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;padding-block:24px 72px}
 @media(max-width:640px){.studio-container{width:calc(100% - 32px)}.studio-nav nav{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.studio-nav nav a,.studio-footer a{min-height:44px;display:inline-flex;align-items:center}
+.studio-hero h1{overflow-wrap:anywhere}
