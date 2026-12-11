@@ -35,6 +35,15 @@ jobs:
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/verify-design.cjs
           node scripts/verify-seo.cjs http://127.0.0.1:8765
+          node scripts/verify-assets.cjs
+          npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          for route in home pixelprep; do
+            url=http://127.0.0.1:8765/
+            if [ "$route" = pixelprep ]; then url="${url}apps/pixelprep/"; fi
+            "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route.json" --only-categories=performance,accessibility,best-practices,seo --quiet
+            node -e 'const r=require("./"+process.argv[1]);for(const [k,v] of Object.entries(r.categories)){console.log(k,v.score);if(v.score===null||v.score<0.9)process.exitCode=1;}' "design-screenshots/lighthouse-$route.json"
+          done
           # Build fixtures in a disposable copy, never in the real export.
           fixture="$RUNNER_TEMP/landing-fixture"
           mkdir -p "$fixture"
@@ -54,7 +63,7 @@ jobs:
           cat > src/content/apps/draft-test/config.ts <<'EOF'
           import fixture from '../fixture-test/config';
           import type {ApplicationConfig} from '@/lib/application-schema';
-          export default {...fixture,slug:'draft-test',name:'Draft Test',status:'in-development',branding:{accent:'#3455f5',onAccent:'#ffffff'},screenshots:[],stores:{},legal:{privacyPolicy:{approved:false,file:'draft.md'}}} satisfies ApplicationConfig;
+          export default {...fixture,slug:'draft-test',name:'Draft Test',seo:{title:'Draft Test',description:'Draft fixture only'},status:'in-development',branding:{accent:'#3455f5',onAccent:'#ffffff'},screenshots:[],stores:{},legal:{privacyPolicy:{approved:false,file:'draft.md'}}} satisfies ApplicationConfig;
           EOF
           printf '%s' 'PRIVATE_DRAFT_TEST_MARKER' > src/content/apps/draft-test/legal/draft.md
           cp src/content/apps/fixture-test/legal/fixture.md src/content/apps/fixture-test/legal/terms.md
