@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import type {ApplicationConfig} from '@/lib/application-schema';
+import {statusLabels} from '@/lib/applications';
+import {Badge,ProductTheme} from '../ui/primitives';
+export function ApplicationCard({app}:{app:ApplicationConfig}){return <article className="company-product"><ProductTheme accent={app.branding.accent} onAccent={app.branding.onAccent}><div className="company-product-art" aria-hidden="true"><svg viewBox="0 0 320 220" fill="none"><rect x="66" y="25" width="188" height="170" rx="24" stroke="currentColor" strokeWidth="2"/><path d="M80 169l57-57 35 35 32-43 36 65z" fill="currentColor" opacity=".65"/><circle cx="121" cy="77" r="17" fill="currentColor" opacity=".55"/></svg></div></ProductTheme><div className="company-product-copy"><Badge>{statusLabels[app.status]}</Badge><h3>{app.name}</h3><p>{app.shortDescription}</p><p className="studio-muted">Concept illustration · Not an app screenshot</p><Link className="studio-button secondary" href={'/apps/'+app.slug+'/'}>Explore {app.name}</Link></div></article>;}
