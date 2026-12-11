@@ -22,3 +22,16 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: test -f out/index.html
+      - name: Browser verification
+        run: |
+          npm install --prefix "$RUNNER_TEMP/design-tools" --no-save playwright@1.56.1 axe-core@4.11.1
+          export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
+          "$RUNNER_TEMP/design-tools/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p design-screenshots
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          node scripts/verify-design.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-screenshots
+          path: design-screenshots/
