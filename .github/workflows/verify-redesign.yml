@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -73,23 +74,44 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           test ! -e out/apps/fixture-test
           git diff --exit-code
-      - name: Advisory Lighthouse audits (M4–M7)
-        if: ${{ success() && vars.RUN_ADVISORY_LIGHTHOUSE == 'true' }}
-        continue-on-error: true
+      - name: Mandatory M8 performance audits
         run: |
           export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
           python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
           export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
-          for route in home pixelprep; do
-            url=http://127.0.0.1:8765/
-            if [ "$route" = pixelprep ]; then url="${url}apps/pixelprep/"; fi
-            for attempt in 1 2 3 4 5; do
-              "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route-$attempt.json" --only-categories=performance,accessibility,best-practices,seo --quiet
+          lh="$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse"
+          audit() {
+            "$lh" "$1" --chrome-flags="--headless --no-sandbox" --output=json --output-path="$2" --only-categories=performance,accessibility,best-practices,seo --quiet "${@:3}"
+          }
+          for mode in mobile desktop; do
+            preset=()
+            if [ "$mode" = desktop ]; then preset=(--preset=desktop); fi
+            for route in home apps pixelprep about contact legal; do
+              path="/$route/"; count=1
+              case "$route" in home) path=/; count=5;; apps) count=5;; pixelprep) path=/apps/pixelprep/; count=5;; esac
+              for attempt in $(seq 1 "$count"); do
+                audit "http://127.0.0.1:8765$path" "design-screenshots/m8-uncompressed-$mode-$route-$attempt.json" "${preset[@]}"
+              done
             done
           done
-          node scripts/verify-lighthouse.mjs
+          # Matched compressed experiments are separate from the release gate.
+          git worktree add --detach "$RUNNER_TEMP/m7-baseline" 41b5b57b460ac2911826454ad10420069f617792
+          (cd "$RUNNER_TEMP/m7-baseline" && npm ci && npm run build)
+          python3 scripts/serve-compressed.py 8767 "$RUNNER_TEMP/m7-baseline/out" &
+          python3 scripts/serve-compressed.py 8768 out &
+          for port in 8767 8768; do
+            for i in {1..30}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+            curl -fsSI -H 'Accept-Encoding: gzip' "http://127.0.0.1:$port/" | grep -i 'Content-Encoding: gzip'
+            for route in home pixelprep; do
+              path=/; if [ "$route" = pixelprep ]; then path=/apps/pixelprep/; fi
+              for attempt in 1 2 3; do
+                audit "http://127.0.0.1:$port$path" "design-screenshots/m8-compressed-$port-$route-$attempt.json"
+              done
+            done
+          done
+          node scripts/verify-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

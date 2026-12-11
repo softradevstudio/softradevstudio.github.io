@@ -6,7 +6,7 @@ V2 M3 baseline: CI 48886729881 passed; median performance 85 on both pages and o
 - [ ] Full verification workflow passes on the exact candidate commit.
 - [ ] Chromium, Firefox and WebKit pass desktop and mobile viewport checks; inspect both themes, keyboard navigation, links, overflow, theme persistence and accessibility.
 - [ ] Inspect actual artifact digest, ten Lighthouse reports, summary, asset sizes and all screenshots including four populated fixture images and 24 cross-browser images.
-- [ ] Median performance >=80 per page; every other Lighthouse category >=90; target performance 90+ without blocking on aspirational scores.
+- [ ] Median performance >=80 per page; every other Lighthouse category >=95; target performance 90+ without blocking on aspirational scores.
 - [ ] Confirm only owner-approved products, accurate development status, support address, no fake store links, ratings, screenshots or unapproved legal content.
 - [ ] Confirm fixture and draft content excluded from real export, and main unchanged.
 
@@ -17,3 +17,5 @@ Company config identifies Softra Dev Studio, public support email and GitHub org
 Follow docs/DEPLOYMENT.md. Explicit owner approval required before merging, changing Pages source or deploying. Current rollback reference: V1 main bb8846e9ec1c71bb5b711ff262ba3d3357cabc12. Confirm again at release. Physical-device Safari/Chrome, local Claude skill execution, real-world performance and production HTTP/cache behavior are not certified by Linux browser CI. Perform post-release smoke tests only after approval.
 
 See [V2 roadmap](ROADMAP-V2.md). Release requires completion of M8; advisory development runs are not release certification.
+
+M8 mandatory gate: scripts/verify-performance.mjs checks 36 candidate audits, five per primary route per device, mobile median LCP <=2500 ms and FCP <=1800 ms, median TBT <=200 ms, CLS <=0.1 every audit, non-performance scores >=95 every audit. Separate matched gzip experiments are diagnostic only. Resource budgets remain advisory. No threshold reductions without owner approval. Field INP is not certified by lab audits. Active navigation is rendered at build time; the existing theme client remains unchanged. Dependency upgrades deferred until compatibility can be verified.
