@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -19,6 +19,7 @@ jobs:
       - run: npm ci
       - run: node scripts/verify-docs.mjs
       - run: node scripts/verify-lighthouse-test.mjs
+      - run: node scripts/verify-performance-test.mjs
       - run: npm ls --all
       - run: npm audit --audit-level=high
       - run: node --experimental-strip-types scripts/verify-applications.mjs
@@ -77,8 +78,11 @@ jobs:
       - name: Mandatory M8 performance audits
         run: |
           export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          if ! curl -fsS http://127.0.0.1:8765/ >/dev/null; then
+            python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          fi
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
           npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
           export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           lh="$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse"
@@ -96,6 +100,8 @@ jobs:
               done
             done
           done
+          gate_status=0
+          node scripts/verify-performance.mjs || gate_status=$?
           # Matched compressed experiments are separate from the release gate.
           git worktree add --detach "$RUNNER_TEMP/m7-baseline" 41b5b57b460ac2911826454ad10420069f617792
           (cd "$RUNNER_TEMP/m7-baseline" && npm ci && npm run build)
@@ -111,7 +117,9 @@ jobs:
               done
             done
           done
-          node scripts/verify-performance.mjs
+          test "$(find design-screenshots -name 'm8-uncompressed-*.json' | wc -l)" -eq 36
+          test "$(find design-screenshots -name 'm8-compressed-*.json' | wc -l)" -eq 12
+          exit "$gate_status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

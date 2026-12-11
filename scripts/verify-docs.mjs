@@ -12,7 +12,7 @@ for(const file of [...docs,...skills]){
  for(const m of body.matchAll(/(?:src|scripts|docs|\.github)\/[\w./-]+\.(?:tsx?|css|mjs|cjs|md|yml|svg)\b/g))assert(existsSync(m[0]),file+': '+m[0]);
 }
 const pkg=JSON.parse(readFileSync('package.json','utf8'));assert.equal(pkg.engines.node,'22.x');for(const name of ['dev','build','lint','typecheck','generate:registry'])assert(pkg.scripts[name]);
-const workflow=readFileSync('.github/workflows/verify-redesign.yml','utf8');for(const s of ['feature/website-redesign','contents: read','lighthouse@12.8.2','for attempt in 1 2 3 4 5','node scripts/verify-lighthouse.mjs','playwright@1.56.1','axe-core@4.11.1','node scripts/verify-docs.mjs'])assert(workflow.includes(s),s);
-const gate=readFileSync('scripts/verify-lighthouse.mjs','utf8');for(const s of ['medianPerformance<0.8','score<0.9','i<=5'])assert(gate.includes(s),s);
+const workflow=readFileSync('.github/workflows/verify-redesign.yml','utf8');for(const s of ['feature/website-redesign','contents: read','lighthouse@12.8.2','for attempt in $(seq 1 "$count")','node scripts/verify-performance.mjs','node scripts/verify-performance-test.mjs','for mode in mobile desktop','count=5','playwright@1.56.1','axe-core@4.11.1','node scripts/verify-docs.mjs'])assert(workflow.includes(s),s);
+const gate=readFileSync('scripts/verify-performance.mjs','utf8');for(const s of ["mode==='mobile'?.90:.95",'score<.95','metrics.cls>.1','med.tbt>200','med.lcp>2500','med.fcp>1800','count=primary?5:1'])assert(gate.includes(s),s);
 assert(!/uses:.*deploy-pages/.test(workflow));const agents=readFileSync('AGENTS.md','utf8');for(const s of ['Muhammad Amir','git@github.com-softradevstudio','Do not add Claude','Never commit confidential drafts','explicit owner approval'])assert(agents.includes(s),s);
 console.log('PASS documentation: 14 guides, 12 skills, links, source paths, CI and safety invariants');

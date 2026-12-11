@@ -11,3 +11,5 @@ Run node scripts/verify-docs.mjs, npm run typecheck, npm run lint, npm run build
 V2 M4–M7: follow docs/ROADMAP-V2.md. Performance benchmarks are advisory; essential build, functional, security, accessibility and responsive checks remain mandatory. Restore mandatory performance gates in M8 before M9 release.
 
 M6 approved identity: Infinite Flow. Follow docs/BRAND-GUIDELINES.md. Verify artifact files and checksum before claiming screenshot inspection. Do not change account profile settings without approval.
+
+M8–M9: scripts/verify-performance.mjs is mandatory. Retain 36 uncompressed candidate reports (five per primary route per device, one per supplementary route per device), summary and 12 matched compressed diagnostic reports. Primary median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Resource budgets are advisory. Never lower thresholds without explicit owner approval.

@@ -5,8 +5,8 @@ V2 M3 baseline: CI 48886729881 passed; median performance 85 on both pages and o
 ## Candidate acceptance
 - [ ] Full verification workflow passes on the exact candidate commit.
 - [ ] Chromium, Firefox and WebKit pass desktop and mobile viewport checks; inspect both themes, keyboard navigation, links, overflow, theme persistence and accessibility.
-- [ ] Inspect actual artifact digest, ten Lighthouse reports, summary, asset sizes and all screenshots including four populated fixture images and 24 cross-browser images.
-- [ ] Median performance >=80 per page; every other Lighthouse category >=95; target performance 90+ without blocking on aspirational scores.
+- [ ] Inspect actual artifact digest, 36 candidate and 12 compressed Lighthouse reports, summary, asset sizes and all screenshots including four populated fixture images and 72 cross-browser images.
+- [ ] M8–M9: scripts/verify-performance.mjs is mandatory. Retain 36 uncompressed candidate reports (five per primary route per device, one per supplementary route per device), summary and 12 matched compressed diagnostic reports. Primary median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Resource budgets are advisory. Never lower thresholds without explicit owner approval.
 - [ ] Confirm only owner-approved products, accurate development status, support address, no fake store links, ratings, screenshots or unapproved legal content.
 - [ ] Confirm fixture and draft content excluded from real export, and main unchanged.
 
