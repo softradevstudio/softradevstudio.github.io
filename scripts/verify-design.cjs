@@ -35,6 +35,25 @@ const assert = require('node:assert/strict');
   await page.screenshot({path:'design-screenshots/'+route+'-mobile.png',fullPage:true});
   console.log('PASS route',route);
  }
+ await page.goto('http://127.0.0.1:8765/apps/');
+ await page.getByRole('link',{name:'Explore PixelPrep'}).click();
+ await page.waitForURL('**/apps/pixelprep/');
+ assert(await page.getByRole('heading',{name:'PixelPrep',level:1}).isVisible());
+ assert(await page.getByText('In development',{exact:true}).isVisible());
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const theme of ['light','dark']){
+   const toggle=page.getByRole('button',{name:'Dark mode'});
+   if((await toggle.getAttribute('aria-pressed'))!==String(theme==='dark'))await toggle.click();
+   await page.waitForFunction(t=>(document.documentElement.dataset.theme||'light')===t,theme);
+   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const audit=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
+   assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
+   await page.screenshot({path:'design-screenshots/pixelprep-'+width+'-'+theme+'.png',fullPage:true});
+   console.log('PASS PixelPrep',width,theme);
+  }
+ }
  await page.goto('http://127.0.0.1:8765/');
  await page.evaluate(()=>document.fonts.ready);
  assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/manrope/i.test(f.family))),'Expected both web fonts loaded');
