@@ -3,23 +3,18 @@ on:
   push:
     branches: ['feature/website-redesign']
 permissions:
-  contents: write
-  actions: read
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Retrieve original verified lockfile
-        if: ${{ hashFiles('package-lock.json') == '' }}
-        uses: actions/download-artifact@v4
-        with:
-          name: verification-lockfile
-          run-id: 48860423514
-          github-token: ${{ github.token }}
+          cache: npm
       - run: npm ci
       - run: npm ls --all
       - run: npm audit --audit-level=high
@@ -27,11 +22,3 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: test -f out/index.html
-      - name: Commit verified lockfile only
-        if: github.ref == 'refs/heads/feature/website-redesign'
-        run: |
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: commit CI-verified dependency lockfile'
-            git push origin HEAD:refs/heads/feature/website-redesign
-          fi
