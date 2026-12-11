@@ -15,3 +15,5 @@ Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to ex
 V2 is isolated on feature/website-redesign-v2. V1 is deployed from main. No production deployment without explicit owner approval.
 
 See [V2 roadmap](docs/ROADMAP-V2.md) for development and performance milestones.
+
+[Brand guidelines](docs/BRAND-GUIDELINES.md) · [Release readiness](docs/RELEASE-READINESS.md). Twelve task-specific Claude skills are documented in CLAUDE.md.

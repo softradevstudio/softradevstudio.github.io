@@ -11,9 +11,9 @@ V2 M3 baseline: CI 48886729881 passed; median performance 85 on both pages and o
 - [ ] Confirm fixture and draft content excluded from real export, and main unchanged.
 
 ## Content review
-Company config identifies Softra Dev Studio, public support email and GitHub organization. PixelPrep is in development for Android; store links, screenshots, feature claims and legal documents remain empty until approved. Provisional studio monogram is not a final logo. No app-ads.txt until verified seller line is provided. Owner should confirm branding and public support mailbox before release.
+Company config identifies Softra Dev Studio, public support email and GitHub organization. PixelPrep is in development for Android; store links, screenshots, feature claims and legal documents remain empty until approved. Infinite Flow is owner-approved; verify final asset consistency. No app-ads.txt until verified seller line is provided. Owner should confirm branding and public support mailbox before release.
 
 ## Deployment boundary
-Follow docs/DEPLOYMENT.md. Explicit owner approval required before merging, changing Pages source or deploying. Current rollback reference: legacy main 727b1832081589e11440f74fee0c04ed00b2db79. Confirm again at release. Physical-device Safari/Chrome, local Claude skill execution, real-world performance and production HTTP/cache behavior are not certified by Linux browser CI. Perform post-release smoke tests only after approval.
+Follow docs/DEPLOYMENT.md. Explicit owner approval required before merging, changing Pages source or deploying. Current rollback reference: V1 main bb8846e9ec1c71bb5b711ff262ba3d3357cabc12. Confirm again at release. Physical-device Safari/Chrome, local Claude skill execution, real-world performance and production HTTP/cache behavior are not certified by Linux browser CI. Perform post-release smoke tests only after approval.
 
 See [V2 roadmap](ROADMAP-V2.md). Release requires completion of M8; advisory development runs are not release certification.

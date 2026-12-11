@@ -1,8 +1,8 @@
 # Deployment
-Legacy production main is 727b1832081589e11440f74fee0c04ed00b2db79. Last observed Pages configuration was main root; owner must reconfirm settings. Redesign remains on feature/website-redesign. No merge, settings change or deployment without explicit owner approval.
+V1 production main is bb8846e9ec1c71bb5b711ff262ba3d3357cabc12, deployed via GitHub Actions run 48880091245. V2 remains on feature/website-redesign-v2. Reconfirm Pages settings before release. No merge, settings change or deployment without explicit owner approval.
 
 ## Preparation
-Milestone 9 verified commit 21537cb11f4dce28cc616b17125b82baedc6cff6 in CI 48877371297: all three browser engines, complete regression, median performance 86 both pages and other Lighthouse categories 100. New preparation commits require fresh verification. Review docs/RELEASE-READINESS.md and confirm public support mailbox, provisional branding and canonical origin https://softradevstudio.github.io.
+V2 M9 requires exact candidate verification after M8 performance certification. Review docs/RELEASE-READINESS.md and confirm public support mailbox, approved branding and canonical origin https://softradevstudio.github.io.
 
 ## Approved release procedure
 1. Obtain explicit owner approval of candidate and production release. Record current main SHA and Pages source/environment settings.

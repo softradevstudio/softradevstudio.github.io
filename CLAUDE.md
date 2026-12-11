@@ -1,4 +1,16 @@
 # Claude Code project context
-Follow [AGENTS.md](AGENTS.md) as the shared repository rules. Read [README.md](README.md) and task-specific guides. Inspect current source before changing it; do not assume proposed libraries are installed.
+Follow [AGENTS.md](AGENTS.md), [README.md](README.md) and [V2 roadmap](docs/ROADMAP-V2.md). Load only task-relevant guides and inspect current source.
 ## Skills
-Use the matching skill under .claude/skills: add-application, update-branding, manage-assets, manage-legal, create-component, verify-deployment. Skills do not authorize commits, approval of legal content or deployment. Keep changes scoped and report verification evidence. Never add AI co-author trailers.
+- add-application
+- update-branding
+- manage-assets
+- manage-legal
+- create-component
+- verify-deployment
+- create-page
+- manage-design-system
+- manage-seo
+- verify-milestone
+- optimize-performance
+- review-code
+Use matching skill under .claude/skills. Skills never authorize commits, legal approval or deployment. No AI co-author trailers. Report actual evidence and limitations.

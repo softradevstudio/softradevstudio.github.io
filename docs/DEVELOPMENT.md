@@ -17,3 +17,5 @@ Final M8 Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential a
 Existing verification includes scripts/verify-cross-browser.cjs for Chromium, Firefox and WebKit, desktop/mobile viewport checks and retained screenshots. Follow [release readiness](RELEASE-READINESS.md) before requesting deployment approval.
 
 V2 development policy: see [roadmap](ROADMAP-V2.md). Optional advisory Lighthouse audits run only with RUN_ADVISORY_LIGHTHOUSE=true and cannot block the mandatory browser and fixture checks. Resource size benchmarks are advisory until M8.
+
+M6: validate all twelve skills and brand assets; inspect actual browser artifact evidence. M5 inner-page checks are part of the mandatory suite.

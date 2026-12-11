@@ -9,3 +9,5 @@ PixelPrep is the only real registered app. Do not include SoundForge (not a stud
 Run node scripts/verify-docs.mjs, npm run typecheck, npm run lint, npm run build, and the tests in docs/DEVELOPMENT.md. CI must pass before milestone closure. Report failures, limitations and actual evidence; never claim unrun tests passed.
 
 V2 M4–M7: follow docs/ROADMAP-V2.md. Performance benchmarks are advisory; essential build, functional, security, accessibility and responsive checks remain mandatory. Restore mandatory performance gates in M8 before M9 release.
+
+M6 approved identity: Infinite Flow. Follow docs/BRAND-GUIDELINES.md. Verify artifact files and checksum before claiming screenshot inspection. Do not change account profile settings without approval.

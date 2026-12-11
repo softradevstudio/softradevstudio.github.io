@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { SiteShell } from '@/components/layout/site-shell';
 import './globals.css';
 import {site} from '@/config/site';
-export const metadata: Metadata = {metadataBase:new URL(site.url),title:site.name,description:site.description};
+export const metadata: Metadata = {metadataBase:new URL(site.url),title:site.name,description:site.description,icons:{apple:"/apple-icon.png"}};
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const space = Space_Grotesk({ subsets: ['latin'], variable: '--font-space', display: 'swap' });
 const init = "try{document.documentElement.dataset.theme=localStorage.getItem('studio-theme')==='light'?'light':'dark'}catch{}";
