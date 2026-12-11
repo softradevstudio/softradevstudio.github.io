@@ -34,6 +34,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/verify-design.cjs
+          node scripts/verify-seo.cjs http://127.0.0.1:8765
           # Build fixtures in a disposable copy, never in the real export.
           fixture="$RUNNER_TEMP/landing-fixture"
           mkdir -p "$fixture"
@@ -63,6 +64,7 @@ jobs:
           for i in {1..30}; do curl -fsS http://127.0.0.1:8766/apps/fixture-test/ >/dev/null && break; sleep 1; done
           node scripts/verify-landing-fixture.cjs
           node scripts/verify-legal.cjs
+          node scripts/verify-seo.cjs http://127.0.0.1:8766 fixture
           cd "$GITHUB_WORKSPACE"
           test ! -e out/apps/fixture-test
           git diff --exit-code
