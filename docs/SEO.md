@@ -8,3 +8,5 @@ Only after owner supplies exact authorized seller line, add public/app-ads.txt a
 Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential audits per page, median performance >=90 and every accessibility, SEO and best-practices score >=90. Retain all ten raw reports and summary; no cherry-picking or threshold reductions.
 
 Font display uses swap; optional was tested but did not improve median performance.
+
+Application landing images use native img with explicit dimensions, alt text and lazy gallery loading; the image lint exception is confined to this component because the static export has no image optimization server. Verify actual fixture gallery and branding in CI.
