@@ -1,0 +1,5 @@
+# SEO and static performance
+The canonical origin is configured in src/config/site.ts. Change it only after confirming the custom domain. All indexable routes use unique canonical URLs and shared social metadata. The sitemap includes registered apps and validated approved legal documents, never draft policies or the internal not-found sentinel. In-development apps use WebPage structured data; published apps may use SoftwareApplication without invented ratings or pricing.
+Fonts are self-hosted by Next at build time; static images use unoptimized Next Image because no image server exists. Prepare compressed assets before committing. No analytics or external runtime services are added.
+## AdMob readiness
+Do not create app-ads.txt until the owner supplies the exact authorized seller line from AdMob. Save that verified line in public/app-ads.txt and rebuild. Confirm the developer website domain in the store listing and verify the root URL after deployment. No publisher ID or placeholder seller line is supplied.
