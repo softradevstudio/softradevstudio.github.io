@@ -12,4 +12,6 @@ Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to ex
 - [SEO](docs/SEO.md)
 - [Development](docs/DEVELOPMENT.md)
 - [Deployment](docs/DEPLOYMENT.md)
-The redesign is isolated on feature/website-redesign. The original root HTML remains for the live main branch; it is not the Next.js source. No production deployment without explicit owner approval.
+V2 is isolated on feature/website-redesign-v2. V1 is deployed from main. No production deployment without explicit owner approval.
+
+See [V2 roadmap](docs/ROADMAP-V2.md) for development and performance milestones.

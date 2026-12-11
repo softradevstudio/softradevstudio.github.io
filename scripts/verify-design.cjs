@@ -36,6 +36,20 @@ const assert = require('node:assert/strict');
   console.log('PASS route',route);
  }
  await page.goto('http://127.0.0.1:8765/apps/');
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const theme of ['light','dark']){
+   const toggle=page.getByRole('button',{name:'Dark mode'});
+   if((await toggle.getAttribute('aria-pressed'))!==String(theme==='dark'))await toggle.click();
+   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const audit=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
+   assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
+   await page.screenshot({path:'design-screenshots/catalog-'+width+'-'+theme+'.png',fullPage:true});
+   console.log('PASS catalog',width,theme);
+  }
+ }
  await page.getByRole('link',{name:'Explore PixelPrep'}).click();
  await page.waitForURL('**/apps/pixelprep/');
  assert(await page.getByRole('heading',{name:'PixelPrep',level:1}).isVisible());

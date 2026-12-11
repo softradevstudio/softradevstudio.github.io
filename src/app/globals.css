@@ -126,3 +126,25 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 .studio-footer{padding-block:48px 28px;background:radial-gradient(ellipse at 15% 0%,#5268ff18,transparent 55%),var(--studio-surface)}
 .company-footer-grid{gap:32px}
 @media(max-width:480px){.studio-header .studio-nav{padding:10px;gap:8px}.studio-header .studio-brand{font-size:17px;gap:6px}.studio-header .studio-brand svg{width:30px;height:30px}.company-nav-actions{gap:6px}}
+
+/* V2 application collection and reusable product presentation */
+.portfolio{padding-bottom:64px;background:radial-gradient(ellipse at 85% 5%,#5268ff22,transparent 45%)}
+.portfolio-intro{padding-block:clamp(48px,7vw,100px) 36px;max-width:760px}
+.portfolio-intro h1{font-size:clamp(42px,6vw,80px);margin:16px 0;overflow-wrap:anywhere}
+.portfolio-intro p,.portfolio-copy p,.portfolio-note p{color:var(--studio-muted);font-size:18px}
+.portfolio-list{display:grid;gap:24px}
+.portfolio-card,.product-overview,.portfolio-note{border:1px solid var(--studio-line);border-radius:28px;background:var(--studio-glow),var(--studio-surface);box-shadow:var(--studio-shadow);padding:clamp(22px,4vw,48px)}
+.portfolio-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+.portfolio-copy h2{font-size:clamp(38px,5vw,64px);margin:16px 0}
+.portfolio-copy .portfolio-tagline{color:var(--studio-ink);font-weight:600}
+.portfolio-copy .studio-actions{margin:20px 0}
+.product-visual{min-width:0;width:100%;padding:12px;border-radius:24px;text-align:center}
+.product-visual svg{display:block;width:100%;height:auto;max-height:340px}
+.product-visual span{font-size:12px;color:var(--studio-muted)}
+.portfolio-note{margin-top:32px}.portfolio-note h2{font-size:clamp(28px,4vw,48px);margin:12px 0}.portfolio-note .studio-button{margin-top:20px}
+.app-hero{gap:clamp(24px,5vw,64px)}.app-identity{padding:clamp(16px,3vw,36px);min-width:0}.app-hero h1{overflow-wrap:anywhere}
+.product-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+.product-facts{display:grid;gap:14px}.product-facts div{border-bottom:1px solid var(--studio-line);padding-bottom:10px}.product-facts dt{font-size:13px;color:var(--studio-muted)}.product-facts dd{font-weight:650;margin:0}
+.app-landing .company-section{padding-block:clamp(36px,5vw,72px)}
+.app-landing .company-contact{border:1px solid var(--studio-line);box-shadow:var(--studio-shadow)}
+@media(max-width:768px){.portfolio-card,.product-overview{grid-template-columns:1fr}.portfolio-intro{padding-top:40px}}

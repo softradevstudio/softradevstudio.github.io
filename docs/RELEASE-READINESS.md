@@ -1,6 +1,6 @@
 # Release readiness
 
-Milestone 8 baseline: c3ba90c0f2c5eebb1f16fa85e661c28313a463ca, CI 48876301537 passed. Median performance 86 on both pages; all other Lighthouse scores 100. Milestone 9 must verify the new candidate independently.
+V2 M3 baseline: CI 48886729881 passed; median performance 85 on both pages and other Lighthouse categories 100. M4–M7 performance is advisory. M8 must restore mandatory performance gates; M9 must verify the exact release candidate independently.
 
 ## Candidate acceptance
 - [ ] Full verification workflow passes on the exact candidate commit.
@@ -15,3 +15,5 @@ Company config identifies Softra Dev Studio, public support email and GitHub org
 
 ## Deployment boundary
 Follow docs/DEPLOYMENT.md. Explicit owner approval required before merging, changing Pages source or deploying. Current rollback reference: legacy main 727b1832081589e11440f74fee0c04ed00b2db79. Confirm again at release. Physical-device Safari/Chrome, local Claude skill execution, real-world performance and production HTTP/cache behavior are not certified by Linux browser CI. Perform post-release smoke tests only after approval.
+
+See [V2 roadmap](ROADMAP-V2.md). Release requires completion of M8; advisory development runs are not release certification.

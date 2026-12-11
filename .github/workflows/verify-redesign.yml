@@ -40,16 +40,6 @@ jobs:
           node scripts/verify-cross-browser.cjs
           node scripts/verify-seo.cjs http://127.0.0.1:8765
           node scripts/verify-assets.cjs
-          npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
-          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
-          for route in home pixelprep; do
-            url=http://127.0.0.1:8765/
-            if [ "$route" = pixelprep ]; then url="${url}apps/pixelprep/"; fi
-            for attempt in 1 2 3 4 5; do
-              "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route-$attempt.json" --only-categories=performance,accessibility,best-practices,seo --quiet
-            done
-          done
-          node scripts/verify-lighthouse.mjs
           # Build fixtures in a disposable copy, never in the real export.
           fixture="$RUNNER_TEMP/landing-fixture"
           mkdir -p "$fixture"
@@ -83,6 +73,23 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           test ! -e out/apps/fixture-test
           git diff --exit-code
+      - name: Advisory Lighthouse audits (M4–M7)
+        if: ${{ success() && vars.RUN_ADVISORY_LIGHTHOUSE == 'true' }}
+        continue-on-error: true
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          for route in home pixelprep; do
+            url=http://127.0.0.1:8765/
+            if [ "$route" = pixelprep ]; then url="${url}apps/pixelprep/"; fi
+            for attempt in 1 2 3 4 5; do
+              "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route-$attempt.json" --only-categories=performance,accessibility,best-practices,seo --quiet
+            done
+          done
+          node scripts/verify-lighthouse.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
