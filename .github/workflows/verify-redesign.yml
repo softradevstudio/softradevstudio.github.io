@@ -48,8 +48,17 @@ jobs:
           printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="720"><rect width="360" height="720" fill="#3455f5"/></svg>' > public/assets/apps/fixture-test/test.svg
           mkdir -p src/content/apps/fixture-test/legal
           printf '%s\n' '---' 'version: 1.0.0' 'effectiveDate: 2020-01-01' '---' '## Fixture heading' '' 'Synthetic test content only.' > src/content/apps/fixture-test/legal/fixture.md
+          printf '%s\n' '' '[Safe link](https://example.com)' '' '[Unsafe](javascript:alert)' '' '[Data](data:text/html,test)' '' '<script>window.unsafe=true</script>' '' '<img src=x onerror=alert(1)>' >> src/content/apps/fixture-test/legal/fixture.md
+          mkdir -p src/content/apps/draft-test/legal
+          cat > src/content/apps/draft-test/config.ts <<'EOF'
+          import fixture from '../fixture-test/config';
+          import type {ApplicationConfig} from '@/lib/application-schema';
+          export default {...fixture,slug:'draft-test',name:'Draft Test',status:'in-development',branding:{accent:'#3455f5',onAccent:'#ffffff'},screenshots:[],stores:{},legal:{privacyPolicy:{approved:false,file:'draft.md'}}} satisfies ApplicationConfig;
+          EOF
+          printf '%s' 'PRIVATE_DRAFT_TEST_MARKER' > src/content/apps/draft-test/legal/draft.md
           cp src/content/apps/fixture-test/legal/fixture.md src/content/apps/fixture-test/legal/terms.md
           npm run build
+          if grep -R -l 'PRIVATE_DRAFT_TEST_MARKER' out; then exit 1; fi
           python3 -m http.server 8766 --bind 127.0.0.1 --directory out &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8766/apps/fixture-test/ >/dev/null && break; sleep 1; done
           node scripts/verify-landing-fixture.cjs
