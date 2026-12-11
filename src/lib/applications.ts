@@ -1,4 +1,3 @@
-import 'server-only';
 import {entries} from '@/content/apps/registry.generated';
 import {applicationSchema} from './application-schema';
 import {existsSync} from 'node:fs';
