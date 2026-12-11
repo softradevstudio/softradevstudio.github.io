@@ -1,0 +1,71 @@
+name: Performance diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [uncompressed, compressed, comparison, baseline]
+        default: comparison
+      baseline_sha:
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/verify-docs.mjs
+      - run: node scripts/verify-lighthouse-test.mjs
+      - run: node scripts/verify-performance-test.mjs
+      - run: npm ls --all
+      - run: npm audit --audit-level=high
+      - run: node --experimental-strip-types scripts/verify-applications.mjs
+      - run: node --experimental-strip-types scripts/verify-legal-document.mjs
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: test -f out/index.html && test -f out/apps/pixelprep/index.html
+      - run: git diff --exit-code -- src/content/apps/registry.generated.ts
+      - name: Diagnostic audits
+        env:
+          MODE: ${{ inputs.mode }}
+          BASELINE: ${{ inputs.baseline_sha }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/design-tools" --no-save playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
+          "$RUNNER_TEMP/design-tools/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p design-screenshots
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          python3 scripts/serve-compressed.py 8768 out &
+          case "$MODE" in uncompressed) ports=8765;; compressed) ports=8768;; comparison) ports='8765 8768';; baseline) [[ "$BASELINE" =~ ^[0-9a-f]{40}$ ]]; git worktree add --detach "$RUNNER_TEMP/baseline" "$BASELINE"; (cd "$RUNNER_TEMP/baseline" && npm ci && npm run build); python3 scripts/serve-compressed.py 8767 "$RUNNER_TEMP/baseline/out" & ports='8767 8768';; *) exit 1;; esac
+          npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          lh="$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse"
+          audit() {
+            "$lh" "$1" --chrome-flags="--headless --no-sandbox" --output=json --output-path="$2" --only-categories=performance,accessibility,best-practices,seo --quiet "${@:3}"
+          }
+          for port in $ports; do
+            for i in {1..30}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+            curl -fsS "http://127.0.0.1:$port/" >/dev/null
+            for route in home pixelprep; do
+              path=/; if [ "$route" = pixelprep ]; then path=/apps/pixelprep/; fi
+              for attempt in 1 2 3; do
+                audit "http://127.0.0.1:$port$path" "design-screenshots/diagnostic-$port-$route-$attempt.json"
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-diagnostics
+          path: design-screenshots/

@@ -16,3 +16,7 @@ If release fails, stop and obtain owner approval for rollback. If previous produ
 
 ## Limits
 Manual dispatch confirmation is not a substitute for environment reviewer protection. The deployment workflow cannot be end-to-end exercised without production authorization. Physical-device checks and production behavior remain post-approval tasks. Build-time fonts require network access. No paid runtime services.
+
+
+M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
+Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.

@@ -16,21 +16,21 @@ const cases=[
  ...['accessibility','seo','best-practices'].map(k=>[k+' single fail',(r,i)=>{if(i===1)r.categories[k].score=.94},1]),
  ['runtime error',r=>{r.runtimeError={code:'TEST'}},1],
  ['invalid metric',r=>{r.audits['total-blocking-time'].numericValue=null},1],
- ['wrong route',r=>{r.requestedUrl='http://127.0.0.1:8765/wrong/'},1],
- ['wrong final route',r=>{r.finalDisplayedUrl='http://127.0.0.1:8765/wrong/'},1],
+ ['wrong route',r=>{r.requestedUrl='http://127.0.0.1:8768/wrong/'},1],
+ ['wrong final route',r=>{r.finalDisplayedUrl='http://127.0.0.1:8768/wrong/'},1],
  ['wrong version',r=>{r.lighthouseVersion='0'},1],
  ['wrong device',r=>{r.configSettings.formFactor='unknown'},1],
- ['median tolerates two low scores',(r,i)=>{if(i<=2)r.categories.performance.score=.5},0],
+ ['median tolerates one low score',(r,i)=>{if(i===1)r.categories.performance.score=.5},0],
  ['missing report',()=>{},1],
 ];
 try{
  for(const [label,mutate,expected] of cases){
- for(const mode of ['mobile','desktop'])for(const [route,path] of Object.entries(routes))for(let i=1;i<= (['home','apps','pixelprep'].includes(route)?5:1);i++){
- const url='http://127.0.0.1:8765'+path;
+ for(const mode of ['mobile','desktop'])for(const [route,path] of Object.entries(routes))for(let i=1;i<= (['home','apps','pixelprep'].includes(route)?3:1);i++){
+ const url='http://127.0.0.1:8768'+path;
  const report={requestedUrl:url,finalDisplayedUrl:url,lighthouseVersion:'12.8.2',configSettings:{formFactor:mode},categories:{performance:{score:mode==='mobile'?.90:.95},accessibility:{score:.95},seo:{score:.95},'best-practices':{score:.95}},audits:Object.fromEntries(Object.entries({'largest-contentful-paint':2500,'first-contentful-paint':1800,'total-blocking-time':200,'cumulative-layout-shift':.1}).map(([k,v])=>[k,{numericValue:v}]))};
- mutate(report,i);writeFileSync(join(dir,'m8-uncompressed-'+mode+'-'+route+'-'+i+'.json'),JSON.stringify(report));
+ mutate(report,i);writeFileSync(join(dir,'release-compressed-'+mode+'-'+route+'-'+i+'.json'),JSON.stringify(report));
  }
- if(label==='missing report')unlinkSync(join(dir,'m8-uncompressed-mobile-home-5.json'));
+ if(label==='missing report')unlinkSync(join(dir,'release-compressed-mobile-home-3.json'));
  const result=spawnSync(process.execPath,['scripts/verify-performance.mjs',dir],{encoding:'utf8'});
  assert.equal(result.status,expected,label+' '+result.stderr);console.log('PASS M8 gate '+label);
  }

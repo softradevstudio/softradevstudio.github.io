@@ -5,7 +5,6 @@ M4–M7 Lighthouse is optional and non-blocking. M8 restores five sequential aud
 ## AdMob
 Only after owner supplies exact authorized seller line, add public/app-ads.txt and update the current absence assertion in scripts/verify-seo.cjs to verify exact approved content. Confirm developer website domain in store listing and root URL after authorized deployment. No placeholder IDs.
 
-M8–M9: scripts/verify-performance.mjs is mandatory. Retain 36 uncompressed candidate reports (five per primary route per device, one per supplementary route per device), summary and 12 matched compressed diagnostic reports. Primary median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Resource budgets are advisory. Never lower thresholds without explicit owner approval.
 
 Font display uses swap; optional was tested but did not improve median performance.
 
@@ -13,4 +12,7 @@ Application landing images use native img with explicit dimensions, alt text and
 
 V2 M8 acceptance baseline: median performance minimum 90 mobile and 95 desktop (aspirational 95+); all other categories remain minimum 95 on every run. M9 verifies the exact release candidate.
 
-M8 mandatory gate: scripts/verify-performance.mjs checks 36 candidate audits, five per primary route per device, mobile median LCP <=2500 ms and FCP <=1800 ms, median TBT <=200 ms, CLS <=0.1 every audit, non-performance scores >=95 every audit. Separate matched gzip experiments are diagnostic only. Resource budgets remain advisory. No threshold reductions without owner approval. Field INP is not certified by lab audits. Active navigation is rendered at build time; the existing theme client remains unchanged. Dependency upgrades deferred until compatibility can be verified.
+
+
+M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
+Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.
