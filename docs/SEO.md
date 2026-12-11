@@ -6,3 +6,5 @@ CI Lighthouse mobile audits home and PixelPrep: median performance minimum 90 ac
 Only after owner supplies exact authorized seller line, add public/app-ads.txt and update the current absence assertion in scripts/verify-seo.cjs to verify exact approved content. Confirm developer website domain in store listing and root URL after authorized deployment. No placeholder IDs.
 
 Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential audits per page, median performance >=90 and every accessibility, SEO and best-practices score >=90. Retain all ten raw reports and summary; no cherry-picking or threshold reductions.
+
+Font display uses optional to avoid late text repaint on slow first visits; retain self-hosted fonts and preloads. Verify visual appearance and LCP in CI. This is a measured hypothesis, not a guaranteed improvement.
