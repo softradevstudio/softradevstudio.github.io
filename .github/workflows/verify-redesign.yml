@@ -1,7 +1,7 @@
 name: Verify redesign
 on:
   push:
-    branches: ['feature/website-redesign']
+    branches: ['feature/website-redesign', 'feature/website-redesign-v2']
 permissions:
   contents: read
 jobs:
@@ -36,6 +36,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/verify-design.cjs
+          node scripts/verify-v2-design.cjs
           node scripts/verify-cross-browser.cjs
           node scripts/verify-seo.cjs http://127.0.0.1:8765
           node scripts/verify-assets.cjs

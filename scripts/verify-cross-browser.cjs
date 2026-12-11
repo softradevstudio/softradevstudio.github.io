@@ -14,7 +14,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.goto(base+'/');
  await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
  await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='main');
- const toggle=page.getByRole('button',{name:'Dark mode'});await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ const toggle=page.getByRole('button',{name:'Dark mode'});if((await toggle.getAttribute('aria-pressed'))!=='true')await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  if(width===390){await page.locator('.company-mobile-menu summary').click();await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Apps'}).click();}
  else await page.locator('.company-desktop-nav').getByRole('link',{name:'Apps'}).click();
  await page.waitForURL('**/apps/');await page.getByRole('link',{name:'Explore PixelPrep'}).click();await page.waitForURL('**/apps/pixelprep/');

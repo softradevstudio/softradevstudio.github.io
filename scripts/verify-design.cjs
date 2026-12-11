@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
    if((await toggle.getAttribute('aria-pressed')) !== String(theme==='dark')) await toggle.click();
-   await page.waitForFunction(t=> (document.documentElement.dataset.theme||'light')===t,theme);
+   await page.waitForFunction(t=> (document.documentElement.dataset.theme||'dark')===t,theme);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow '+width+' '+theme);
    const result=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
    assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
@@ -49,7 +49,7 @@ const assert = require('node:assert/strict');
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
    if((await toggle.getAttribute('aria-pressed'))!==String(theme==='dark'))await toggle.click();
-   await page.waitForFunction(t=>(document.documentElement.dataset.theme||'light')===t,theme);
+   await page.waitForFunction(t=>(document.documentElement.dataset.theme||'dark')===t,theme);
    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const audit=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
@@ -60,7 +60,7 @@ const assert = require('node:assert/strict');
  }
  await page.goto('http://127.0.0.1:8765/');
  await page.evaluate(()=>document.fonts.ready);
- assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/manrope/i.test(f.family))),'Expected both web fonts loaded');
+ assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/space.?grotesk/i.test(f.family))),'Expected both web fonts loaded');
  await page.reload(); await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  await page.keyboard.press('Tab'); assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
  await page.keyboard.press('Enter'); await page.waitForFunction(()=>document.activeElement?.id==='main'&&location.hash==='#main',null,{timeout:5000}); assert.equal(await page.evaluate(()=>document.activeElement.id),'main');

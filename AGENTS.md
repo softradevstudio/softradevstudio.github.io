@@ -2,7 +2,7 @@
 Read README.md and the relevant guides before editing. Use Node 22, npm ci and the committed lockfile. Next.js static export only; no runtime backend, paid service or new dependency without approval.
 ## Identity and branch safety
 For local Git work use the owner-approved identity Muhammad Amir / amrafridi.29@gmail.com and SSH alias git@github.com-softradevstudio. Verify with git config user.name, git config user.email, git remote -v and git branch --show-current. Configure repository-local identity only when authorized; never change global settings. Never impersonate the owner in API commits: connector and CI identities may differ; disclose actual attribution. Do not add Claude or other AI co-author trailers. Never commit credentials.
-Work on feature/website-redesign for this redesign; do not modify main, merge, force push, change Pages settings or deploy without explicit owner approval. Stop if branch or identity is uncertain. Do not commit or push unless authorized for the task.
+Work on feature/website-redesign-v2 for V2; do not modify main, merge, force push, change Pages settings or deploy without explicit owner approval. Stop if branch or identity is uncertain. Do not commit or push unless authorized for the task. Batch each milestone into one commit and one planned CI run; report failures before additional commits. Never rewrite history without approval.
 ## Content safety
 PixelPrep is the only real registered app. Do not include SoundForge (not a studio product). Do not invent features, screenshots, ratings, store links, legal text or publisher IDs. Never commit confidential drafts to this public repository. Approval flags control export, not repository visibility. Preserve draft exclusion and legal security checks.
 ## Verification

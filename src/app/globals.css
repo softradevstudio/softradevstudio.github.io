@@ -2,9 +2,9 @@
 @import '../styles/tokens.css';
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @theme inline {--color-studio:var(--studio-accent);--color-ink:var(--studio-ink);}
-html{color-scheme:light;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--studio-bg);color:var(--studio-ink);font-family:var(--studio-body);line-height:1.65}
-h1,h2,h3{font-family:var(--studio-display);font-weight:750;letter-spacing:-.045em;line-height:1.12}
+h1,h2,h3{font-family:var(--studio-display);font-weight:700;letter-spacing:-.045em;line-height:1.12}
 a,button{transition:background var(--studio-motion),color var(--studio-motion)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outline-offset:4px}
 .studio-container{width:min(var(--studio-width),calc(100% - 48px));margin-inline:auto}
@@ -94,3 +94,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 .legal-reading{max-width:760px;margin:auto;padding-block:48px 80px;overflow-wrap:anywhere;line-height:1.75}.legal-reading h1{font-size:clamp(36px,5vw,56px);line-height:1.15;margin-block:24px}.legal-reading h2,.legal-reading h3{margin-top:32px;margin-bottom:12px}.legal-reading p{margin-block:12px}.legal-reading ul,.legal-reading ol{padding-left:24px;margin-block:16px}.legal-reading ul{list-style:disc}.legal-reading ol{list-style:decimal}.legal-reading a{text-decoration:underline;text-underline-offset:3px}.legal-reading li{margin-block:8px}
 
 .legal-reading{color:var(--studio-ink);background:var(--studio-bg)}.legal-reading a{color:var(--studio-ink)}.legal-reading .studio-muted{color:var(--studio-muted)}
+
+/* V2 shared surfaces and motion; page compositions follow in later milestones. */
+.studio-header{background:var(--studio-surface);background:color-mix(in srgb,var(--studio-surface) 92%,transparent);backdrop-filter:blur(16px)}
+.studio-card,.company-product,.app-identity{background:var(--studio-glow),var(--studio-surface);box-shadow:var(--studio-shadow)}
+.studio-button{border-radius:999px;gap:8px;transition:transform var(--studio-motion) var(--studio-ease),box-shadow var(--studio-motion),background var(--studio-motion)}
+.studio-button:not(.secondary){background:var(--studio-gradient);color:#fff}
+.studio-button.secondary{background:var(--studio-surface)}
+.studio-button:active{transform:scale(.98)}
+.studio-card{transition:transform var(--studio-motion) var(--studio-ease),border-color var(--studio-motion)}
+.company-section{padding-block:var(--studio-section)}
+.company-art,.company-product-art,.company-contact{background:var(--studio-glow),var(--studio-soft)}
+.studio-glass{background:var(--studio-surface);background:color-mix(in srgb,var(--studio-surface) 88%,transparent);border:1px solid var(--studio-line);border-radius:var(--studio-radius);backdrop-filter:blur(12px)}
+.studio-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.studio-bento>*{grid-column:span 4}
+.studio-bento>.studio-featured{grid-column:span 8}
+.studio-float{animation:studio-float 8s ease-in-out infinite}
+@keyframes studio-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(hover:hover) and (pointer:fine){.studio-card:hover{transform:translateY(-3px);border-color:var(--studio-accent)}.studio-button:hover{transform:translateY(-2px);box-shadow:var(--studio-shadow)}}
+@media(max-width:768px){.studio-bento>* ,.studio-bento>.studio-featured{grid-column:1/-1}.studio-float{animation:none}}
+@media(prefers-reduced-motion:reduce){.studio-float{animation:none!important}.studio-card:hover,.studio-button:hover,.studio-button:active{transform:none}}
