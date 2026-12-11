@@ -1,9 +1,10 @@
 # Legal content
-Place each approved Markdown document in src/content/apps/<slug>/legal/. Reference its basename in the application's legal configuration with approved: true only after owner review. Drafts (approved: false) are not read or exported. Each file starts with:
+This repository is public: never commit confidential drafts, even with approved: false. Keep sensitive review material outside Git. Only owner-reviewed text may be approved. Place approved Markdown in src/content/apps/<slug>/legal/ and reference basename in legal.privacyPolicy or legal.termsOfService with approved: true. False references are not read/exported; this is not access control for source files.
+Exact frontmatter order:
 ```
 ---
 version: 1.0.0
 effectiveDate: YYYY-MM-DD
 ---
 ```
-Follow with reviewed policy text. Use blank lines between paragraphs, headings and lists. Supported Markdown is headings, paragraphs, ordered/unordered lists, bold and HTTPS/mailto links; raw HTML is escaped. Version and effective date are displayed; historical versions are retained through Git, not public archive routes. No real policy text is supplied by this project. The legal directory and application navigation list approved validated documents only. A reserved not-found sentinel supports empty static exports; verify it during CI. Do not approve a document merely to satisfy a build.
+Use actual non-future ISO date (UTC validation), numeric three-part version and nonempty reviewed text. Basenames allow letters, digits, underscore, hyphen and .md. No traversal or escaping symlinks. Restricted Markdown: headings, paragraphs, lists, bold, HTTPS/mailto links; blank lines between blocks. Raw HTML escaped; no full GFM. Version and date displayed, history in Git. Routes /apps/<slug>/privacy-policy/ and /apps/<slug>/terms-of-service/ appear only when approved and valid; directory /legal/. No actual PixelPrep policy approved yet. Never approve merely to pass build. Check actual app data practices with owner, including ads and account deletion if applicable. Run legal unit and fixture browser tests; verify sitemap and draft exclusion. Internal sentinel supports empty exports.
