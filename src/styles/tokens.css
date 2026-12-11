@@ -1,0 +1,6 @@
+:root {
+ --studio-bg:#f8fafc; --studio-surface:#fff; --studio-ink:#101828; --studio-muted:#475569; --studio-accent:#3455f5; --studio-on-accent:#fff; --studio-soft:#e8edff; --studio-line:#cbd5e1;
+ --studio-radius:16px; --studio-width:1280px; --studio-reading:720px; --studio-motion:180ms;
+ --studio-display:var(--font-manrope),system-ui,sans-serif; --studio-body:var(--font-inter),system-ui,sans-serif;
+}
+[data-theme="dark"] {color-scheme:dark; --studio-bg:#0b1120; --studio-surface:#151e30; --studio-ink:#f8fafc; --studio-muted:#b4c0d2; --studio-accent:#a5b4fc; --studio-on-accent:#101828; --studio-soft:#202d50; --studio-line:#475569;}

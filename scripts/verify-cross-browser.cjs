@@ -1,0 +1,42 @@
+const {chromium,firefox,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+const {mkdirSync}=require('node:fs');
+const base='http://127.0.0.1:8765';
+(async()=>{
+mkdirSync('design-screenshots',{recursive:true});
+for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try{
+ for(const width of [390,1440]){
+ const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width===390});
+ try{
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/');
+ await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
+ await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='main');
+ const toggle=page.getByRole('button',{name:'Dark mode'});await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ if(width===390){await page.locator('.company-mobile-menu summary').click();await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Apps'}).click();}
+ else await page.locator('.company-desktop-nav').getByRole('link',{name:'Apps'}).click();
+ await page.waitForURL('**/apps/');await page.getByRole('link',{name:'Explore PixelPrep'}).click();await page.waitForURL('**/apps/pixelprep/');
+ await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ for(const route of ['/','/about/','/apps/','/contact/','/legal/','/apps/pixelprep/']){
+ const response=await page.goto(base+route);assert.equal(response.status(),200);
+ assert.equal(await page.locator('h1').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ assert(!(await page.locator('body').innerText()).match(/SoundForge|Fixture Test|PRIVATE_DRAFT_TEST_MARKER/));
+ await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+ const audit=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
+ if(route==='/'||route==='/apps/pixelprep/') {
+ const stem='design-screenshots/cross-'+name+'-'+width+'-'+(route==='/'?'home':'pixelprep');
+ await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:stem+'-dark.png',fullPage:true});
+ await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.screenshot({path:stem+'-light.png',fullPage:true});
+ await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ }
+ console.log('PASS cross-browser',name,width,route);
+ }
+ assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+ }
+ }finally{await browser.close();}
+}
+})().catch(e=>{console.error(e);process.exitCode=1;});

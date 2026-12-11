@@ -1,0 +1,76 @@
+name: Deploy production Pages
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Exact approved main commit SHA
+        required: true
+        type: string
+      confirmation:
+        description: Type DEPLOY to confirm approved production release
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify explicit release selection
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          test "$CONFIRMATION" = DEPLOY
+          test "$RELEASE_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/verify-docs.mjs
+      - run: node scripts/verify-lighthouse-test.mjs
+      - run: npm audit --audit-level=high
+      - run: node --experimental-strip-types scripts/verify-applications.mjs
+      - run: node --experimental-strip-types scripts/verify-legal-document.mjs
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify export
+        run: |
+          test -f out/index.html
+          test -f out/apps/pixelprep/index.html
+          test -f out/404.html
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          test -d out/_next
+          test ! -e out/apps/fixture-test
+          test ! -e out/apps/draft-test
+          if grep -R -l PRIVATE_DRAFT_TEST_MARKER out; then exit 1; fi
+          git diff --exit-code
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
