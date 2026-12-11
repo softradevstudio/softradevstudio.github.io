@@ -20,6 +20,24 @@ const assert = require('node:assert/strict');
    console.log('PASS',width,theme);
   }
  }
+ await page.setViewportSize({width:390,height:900});
+ await page.locator('.company-mobile-menu summary').click();
+ await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Apps'}).click();
+ await page.waitForURL('**/apps/');
+ assert(await page.getByRole('heading',{name:'PixelPrep'}).isVisible());
+ for(const route of ['about','apps','contact']){
+  await page.goto('http://127.0.0.1:8765/'+route+'/');
+  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+  assert(await page.locator('h1').count()===1);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const audit=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
+  assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
+  await page.screenshot({path:'design-screenshots/'+route+'-mobile.png',fullPage:true});
+  console.log('PASS route',route);
+ }
+ await page.goto('http://127.0.0.1:8765/');
+ await page.evaluate(()=>document.fonts.ready);
+ assert(await page.evaluate(()=>[...document.fonts].some(f=>f.status==='loaded'&&/inter/i.test(f.family))&&[...document.fonts].some(f=>f.status==='loaded'&&/manrope/i.test(f.family))),'Expected both web fonts loaded');
  await page.reload(); await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  await page.keyboard.press('Tab'); assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
  await page.keyboard.press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
