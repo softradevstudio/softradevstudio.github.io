@@ -31,11 +31,12 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/design-tools" --no-save playwright@1.56.1 axe-core@4.11.1
           export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
-          "$RUNNER_TEMP/design-tools/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/design-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
           mkdir -p design-screenshots
           python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/verify-design.cjs
+          node scripts/verify-cross-browser.cjs
           node scripts/verify-seo.cjs http://127.0.0.1:8765
           node scripts/verify-assets.cjs
           npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
