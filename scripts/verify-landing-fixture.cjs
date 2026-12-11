@@ -22,6 +22,7 @@ await page.waitForFunction(t=>(document.documentElement.dataset.theme||'light')=
 await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const audit=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
+await page.screenshot({path:process.env.GITHUB_WORKSPACE+'/design-screenshots/fixture-'+width+'-'+theme+'.png',fullPage:true});
 console.log('PASS populated fixture',width,theme);
 }}
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
