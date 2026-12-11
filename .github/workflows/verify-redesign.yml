@@ -42,9 +42,11 @@ jobs:
           for route in home pixelprep; do
             url=http://127.0.0.1:8765/
             if [ "$route" = pixelprep ]; then url="${url}apps/pixelprep/"; fi
-            "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route.json" --only-categories=performance,accessibility,best-practices,seo --quiet
-            node -e 'const r=require("./"+process.argv[1]);for(const [k,v] of Object.entries(r.categories)){console.log(k,v.score);if(v.score===null||v.score<0.9)process.exitCode=1;}' "design-screenshots/lighthouse-$route.json"
+            for attempt in 1 2 3 4 5; do
+              "$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse" "$url" --chrome-flags="--headless --no-sandbox" --output=json --output-path="design-screenshots/lighthouse-$route-$attempt.json" --only-categories=performance,accessibility,best-practices,seo --quiet
+            done
           done
+          node scripts/verify-lighthouse.mjs
           # Build fixtures in a disposable copy, never in the real export.
           fixture="$RUNNER_TEMP/landing-fixture"
           mkdir -p "$fixture"
