@@ -10,3 +10,5 @@ Milestone 3 refinement: original layered SVG ribbon and conceptual device, compa
 M5: shared editorial inner-page heroes, original studio vector artwork, contact panels, approved-document directory and 404 recovery composition. Compact icon controls preserve accessible names and native details navigation; footer uses a compact mobile grid. Browser suite captures 32 additional inner-page layouts. Final brand assets remain M6.
 
 M6: see [brand guidelines](BRAND-GUIDELINES.md) for approved identity and asset rules.
+
+M7: active navigation uses an underline and aria-current (page for exact routes, location for nested application routes). Compact editorial spacing and footer baseline; conceptual artwork captions remain accessible to assistive technology.

@@ -19,3 +19,5 @@ Existing verification includes scripts/verify-cross-browser.cjs for Chromium, Fi
 V2 development policy: see [roadmap](ROADMAP-V2.md). Optional advisory Lighthouse audits run only with RUN_ADVISORY_LIGHTHOUSE=true and cannot block the mandatory browser and fixture checks. Resource size benchmarks are advisory until M8.
 
 M6: validate all twelve skills and brand assets; inspect actual browser artifact evidence. M5 inner-page checks are part of the mandatory suite.
+
+M7: verify current navigation semantics, both themes across all six public routes in Chromium, Firefox and WebKit, and retain legal fixture isolation. ESLint 9 and Node 20 action runtime deprecation warnings require a separate compatibility assessment before upgrades; do not change lockfiles or action versions speculatively. Manual physical-device and Claude Code runtime checks remain outstanding. Performance remains advisory until M8.

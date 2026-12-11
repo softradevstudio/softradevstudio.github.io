@@ -174,3 +174,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--studio-accent);outl
 .company-mobile-menu summary::-webkit-details-marker{display:none}
 @media(max-width:900px){.studio-header .studio-nav{flex-wrap:nowrap;gap:8px;padding:8px 10px}.studio-header .studio-brand{flex-wrap:nowrap;min-width:0;gap:6px;font-size:clamp(13px,3.6vw,18px);line-height:1.15}.studio-header .studio-brand svg{flex-shrink:0;width:28px;height:28px}.studio-header .company-nav-actions{flex-shrink:0;gap:6px}.company-nav-actions .studio-button{width:44px;height:44px;padding:0}.theme-label{display:none}.company-mobile-menu nav{width:min(220px,calc(100vw - 56px));top:52px}.inner-split{grid-template-columns:1fr}}
 @media(max-width:640px){.studio-footer{padding-block:28px 20px}.company-footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}.company-footer-grid>div:first-child{grid-column:1/-1}.company-footer-grid nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.company-footer-grid a{font-size:14px}.company-footer-grid .studio-brand{font-size:18px}.inner-hero{padding-top:32px}}
+
+/* M7 integrated refinement */
+.studio-nav nav a[aria-current]{color:var(--studio-accent);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.company-mobile-menu nav a{padding-inline:12px;border-radius:10px}
+.company-mobile-menu nav a[aria-current]{background:var(--studio-soft)}
+.studio-footer .company-footer-grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.company-footer-grid nav .company-kicker,.footer-contact .company-kicker{margin-bottom:8px}
+.company-footer-grid nav a,.footer-contact a{width:fit-content}
+.company-footer-grid a:hover{color:var(--studio-accent)}
+.footer-baseline{border-top:1px solid var(--studio-line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.studio-inner .company-section{padding-block:clamp(36px,5vw,72px)}
+.inner-mission{margin-bottom:clamp(24px,4vw,48px)}
+.app-hero{padding-block:clamp(32px,5vw,72px)}
+.app-identity .product-visual{padding:8px}
+.app-identity .product-visual svg{max-height:300px}
+.inner-contact .inner-panel{background:radial-gradient(ellipse at 100% 0%,#5268ff18,transparent 65%),var(--studio-surface)}
+@media(max-width:640px){.studio-footer .company-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.company-footer-grid nav .company-kicker{grid-column:1/-1}.footer-baseline{flex-direction:column}.app-hero{padding-block:28px 36px}}

@@ -24,12 +24,18 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  assert.equal(await page.locator('h1').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert(!(await page.locator('body').innerText()).match(/SoundForge|Fixture Test|PRIVATE_DRAFT_TEST_MARKER/));
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ const active=route==='/apps/pixelprep/'?'/apps/':route;
+ const nav=width===390?page.getByRole('navigation',{name:'Mobile navigation',includeHidden:true}):page.getByRole('navigation',{name:'Main navigation'});
+ await nav.locator('a[aria-current]').waitFor({state:'attached'});
+ assert.equal(await nav.locator('a[aria-current]').count(),1);
+ assert.equal(await nav.locator('a[aria-current]').getAttribute('href'),active);
+ assert.equal(await nav.locator('a[aria-current]').getAttribute('aria-current'),active===route?'page':'location');
  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
  const audit=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>v.id)));
- if(route==='/'||route==='/apps/pixelprep/') {
- const stem='design-screenshots/cross-'+name+'-'+width+'-'+(route==='/'?'home':'pixelprep');
+ {
+ const stem='design-screenshots/cross-'+name+'-'+width+'-'+(route==='/'?'home':route.split('/').filter(Boolean).join('-'));
  await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:stem+'-dark.png',fullPage:true});
- await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.screenshot({path:stem+'-light.png',fullPage:true});
+ await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');const lightAudit=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.equal(lightAudit.violations.length,0,JSON.stringify(lightAudit.violations.map(v=>v.id)));await page.screenshot({path:stem+'-light.png',fullPage:true});
  await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  }
  console.log('PASS cross-browser',name,width,route);
