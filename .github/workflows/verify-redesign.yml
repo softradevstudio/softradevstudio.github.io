@@ -37,8 +37,8 @@ jobs:
           fixture="$RUNNER_TEMP/landing-fixture"
           mkdir -p "$fixture"
           tar --exclude=.git --exclude=node_modules --exclude=.next --exclude=out --exclude=design-screenshots -cf - . | tar -xf - -C "$fixture"
-          ln -s "$PWD/node_modules" "$fixture/node_modules"
           cd "$fixture"
+          npm ci
           mkdir -p src/content/apps/fixture-test public/assets/apps/fixture-test
           cat > src/content/apps/fixture-test/config.ts <<'EOF'
           import type {ApplicationConfig} from '@/lib/application-schema';
