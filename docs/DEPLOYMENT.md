@@ -1,8 +1,8 @@
 # Deployment
-Legacy production main is 727b1832081589e11440f74fee0c04ed00b2db79. Last observed Pages configuration was main root; owner must reconfirm settings. Redesign remains on feature/website-redesign. No merge, settings change or deployment without explicit owner approval.
+V1 production main is bb8846e9ec1c71bb5b711ff262ba3d3357cabc12, deployed via GitHub Actions run 48880091245. V2 remains on feature/website-redesign-v2. Reconfirm Pages settings before release. No merge, settings change or deployment without explicit owner approval.
 
 ## Preparation
-Milestone 9 verified commit 21537cb11f4dce28cc616b17125b82baedc6cff6 in CI 48877371297: all three browser engines, complete regression, median performance 86 both pages and other Lighthouse categories 100. New preparation commits require fresh verification. Review docs/RELEASE-READINESS.md and confirm public support mailbox, provisional branding and canonical origin https://softradevstudio.github.io.
+V2 M9 requires exact candidate verification after M8 performance certification. Review docs/RELEASE-READINESS.md and confirm public support mailbox, approved branding and canonical origin https://softradevstudio.github.io.
 
 ## Approved release procedure
 1. Obtain explicit owner approval of candidate and production release. Record current main SHA and Pages source/environment settings.
@@ -16,3 +16,7 @@ If release fails, stop and obtain owner approval for rollback. If previous produ
 
 ## Limits
 Manual dispatch confirmation is not a substitute for environment reviewer protection. The deployment workflow cannot be end-to-end exercised without production authorization. Physical-device checks and production behavior remain post-approval tasks. Build-time fonts require network access. No paid runtime services.
+
+
+M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
+Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.

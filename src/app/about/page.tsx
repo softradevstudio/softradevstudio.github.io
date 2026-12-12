@@ -1,4 +1,7 @@
+import {SiteShell} from '@/components/layout/site-shell';
 import {staticMetadata} from '@/lib/seo';
-export const metadata=staticMetadata("/about/");
-import {About,Capabilities,Philosophy,Contact} from '@/components/company/sections';
-export default function AboutPage(){return <><div className="studio-container company-page-title"><h1>About the studio</h1></div><About/><Capabilities/><Philosophy/><Contact/></>;}
+import {Capabilities,Philosophy,Contact} from '@/components/company/sections';
+import {Container,Card} from '@/components/ui/primitives';
+import {company} from '@/config/company';
+export const metadata=staticMetadata('/about/');
+export default function AboutPage(){return <SiteShell pathname={'/about/'}><div className="studio-inner"><Container><section className="inner-hero inner-split"><div><span className="company-kicker">01 / Our studio</span><h1>About the studio</h1><p className="inner-lead">Technology with intention. We are an independent studio focused on practical mobile software for a global audience.</p></div><div className="inner-art" aria-hidden="true"><svg viewBox="0 0 360 260" fill="none"><defs><linearGradient id="studio-metal" x2="1" y2="1"><stop stopColor="#c7d2fe"/><stop offset=".4" stopColor="#5268ff"/><stop offset=".7" stopColor="#312e81"/><stop offset="1" stopColor="#a78bfa"/></linearGradient></defs><ellipse cx="180" cy="130" rx="150" ry="65" stroke="#818cf8" transform="rotate(-25 180 130)"/><g stroke="url(#studio-metal)" strokeWidth="24"><ellipse cx="180" cy="130" rx="110" ry="65" transform="rotate(-35 180 130)"/><ellipse cx="180" cy="130" rx="110" ry="65" transform="rotate(35 180 130)"/></g><circle cx="180" cy="130" r="30" fill="url(#studio-metal)"/></svg></div></section><div className="company-two inner-mission"><Card><span className="company-kicker">Purpose</span><h2>Our mission</h2><p>{company.mission}</p></Card><Card><span className="company-kicker">Direction</span><h2>Our vision</h2><p>{company.vision}</p></Card></div></Container><Capabilities/><Philosophy/><Contact/></div></SiteShell>;}

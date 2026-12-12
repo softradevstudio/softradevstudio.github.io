@@ -10,8 +10,15 @@ npm run build
 git diff --exit-code -- src/content/apps/registry.generated.ts
 ```
 Commit intentional generated registry changes before the clean-diff check. npm audit --audit-level=high. npm run format rewrites src; avoid unrelated churn.
-CI source of truth: .github/workflows/verify-redesign.yml, push to feature/website-redesign, read-only permissions, Ubuntu 24.04. It installs Playwright 1.56.1, axe-core 4.11.1 and Lighthouse 12.8.2 in temporary directories. Serves out on 8765 and disposable fixture export on 8766. Runs verify-design.cjs, verify-seo.cjs, verify-assets.cjs, verify-landing-fixture.cjs and verify-legal.cjs. Follow workflow for exact setup; never add fixture apps to real registry. Inspect design-screenshots artifact including all ten raw Lighthouse reports, lighthouse-summary.json and asset JSON. No deployment in verification workflow. Report actual results and unresolved failures.
 
-Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential audits per page, median performance >=80 and every accessibility, SEO and best-practices score >=90. Retain all ten raw reports and summary; no cherry-picking or unapproved threshold reductions.
 
-Milestone 9 adds scripts/verify-cross-browser.cjs for Chromium, Firefox and WebKit, desktop/mobile viewport checks and retained screenshots. Follow [release readiness](RELEASE-READINESS.md) before requesting deployment approval.
+Existing verification includes scripts/verify-cross-browser.cjs for Chromium, Firefox and WebKit, desktop/mobile viewport checks and retained screenshots. Follow [release readiness](RELEASE-READINESS.md) before requesting deployment approval.
+
+
+M6: validate all twelve skills and brand assets; inspect actual browser artifact evidence. M5 inner-page checks are part of the mandatory suite.
+
+M7: verify current navigation semantics, both themes across all six public routes in Chromium, Firefox and WebKit, and retain legal fixture isolation. ESLint 9 and Node 20 action runtime deprecation warnings require a separate compatibility assessment before upgrades; do not change lockfiles or action versions speculatively. Manual physical-device and Claude Code runtime checks remain outstanding. Performance remains advisory until M8.
+
+
+M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
+Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.

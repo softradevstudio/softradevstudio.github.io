@@ -11,3 +11,5 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 and Zod 4. Node 22, 
 - src/styles/tokens.css and src/app/globals.css: themes and responsive styling.
 ## Constraints
 No runtime SSR, server actions, ISR or image optimization server. Legal routes use an internal not-found sentinel when empty; excluded from sitemap. Fonts are self-hosted at build time. Keep internal links prefetch disabled unless measured evidence supports changing it. Do not introduce proposed but uninstalled libraries without approval.
+
+V2 uses shared editorial pages, registry-driven product artwork and landing components, and static Infinite Flow brand assets. See [brand guidelines](BRAND-GUIDELINES.md).

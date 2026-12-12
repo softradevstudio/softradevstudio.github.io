@@ -1,12 +1,9 @@
 ---
 name: verify-deployment
-description: Verify a release candidate and prepare an approval-gated deployment.
+description: Verify an exact release candidate without deploying.
 ---
-# verify-deployment
-Read AGENTS.md and docs/DEPLOYMENT.md first. Verify branch and authorized Git identity; no AI co-author trailers. Do not modify main or deploy without explicit owner approval.
-## Procedure
-Inspect .github/workflows/verify-redesign.yml and docs/DEVELOPMENT.md. Run documentation, schema, legal, lint, typecheck, build and browser checks. Inspect CI artifact and all ten Lighthouse reports and lighthouse-summary.json; require median performance >=80 per page and every other category >=90 on every run. Verify main unchanged and report exact commit/run. Never merge, change Pages settings or deploy without explicit owner approval.
-## Completion
-Follow docs/DEVELOPMENT.md and report changed files, actual test results, blockers and approval requirements. Do not claim unrun tests passed.
+Read AGENTS.md, docs/DEPLOYMENT.md and docs/DEVELOPMENT.md. Do not modify main or deploy without explicit owner approval. Verify exact candidate, mandatory CI and artifact evidence. M4–M7 performance advisory; M8–M9: scripts/verify-performance.mjs is mandatory. Retain 36 uncompressed candidate reports (five per primary route per device, one per supplementary route per device), summary and 12 matched compressed diagnostic reports. Primary median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Resource budgets are advisory. Never lower thresholds without explicit owner approval. Never lower thresholds without approval. Report actual results, blockers and authorization boundaries.
 
-Lighthouse gate: scripts/verify-lighthouse.mjs checks five sequential audits per page, median performance >=80 and every accessibility, SEO and best-practices score >=90. Retain all ten raw reports and summary; no cherry-picking or unapproved threshold reductions.
+
+M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
+Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.

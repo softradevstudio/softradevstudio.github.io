@@ -1,0 +1,119 @@
+name: Verify release
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify candidate selection
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: test "$CANDIDATE_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/verify-docs.mjs
+      - run: node scripts/verify-lighthouse-test.mjs
+      - run: node scripts/verify-performance-test.mjs
+      - run: npm ls --all
+      - run: npm audit --audit-level=high
+      - run: node --experimental-strip-types scripts/verify-applications.mjs
+      - run: node --experimental-strip-types scripts/verify-legal-document.mjs
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: test -f out/index.html && test -f out/apps/pixelprep/index.html
+      - run: git diff --exit-code -- src/content/apps/registry.generated.ts
+      - name: Browser verification
+        run: |
+          npm install --prefix "$RUNNER_TEMP/design-tools" --no-save playwright@1.56.1 axe-core@4.11.1
+          export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
+          "$RUNNER_TEMP/design-tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          mkdir -p design-screenshots
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory out &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/verify-design.cjs
+          node scripts/verify-v2-design.cjs
+          node scripts/verify-cross-browser.cjs
+          node scripts/verify-seo.cjs http://127.0.0.1:8765
+          node scripts/verify-assets.cjs
+          # Build fixtures in a disposable copy, never in the real export.
+          fixture="$RUNNER_TEMP/landing-fixture"
+          mkdir -p "$fixture"
+          tar --exclude=.git --exclude=node_modules --exclude=.next --exclude=out --exclude=design-screenshots -cf - . | tar -xf - -C "$fixture"
+          cd "$fixture"
+          npm ci
+          mkdir -p src/content/apps/fixture-test public/assets/apps/fixture-test
+          cat > src/content/apps/fixture-test/config.ts <<'EOF'
+          import type {ApplicationConfig} from '@/lib/application-schema';
+          export default {slug:'fixture-test',name:'Fixture Test',tagline:'Test only',shortDescription:'Fixture description',description:'Isolated test content',category:'Test',status:'published',platforms:['android','ios'],featured:false,branding:{accent:'#3455f5',onAccent:'#ffffff',icon:'/assets/apps/fixture-test/test.svg'},screenshots:[1,2,3].map(i=>({src:'/assets/apps/fixture-test/test.svg',alt:'Fixture image '+i})),features:[{title:'Fixture feature',description:'Fixture feature text'}],useCases:['Fixture use case'],faq:[{question:'Fixture question?',answer:'Fixture answer.'}],stores:{googlePlay:'https://example.com/play',appStore:'https://example.com/ios'},support:'test@example.com',legal:{privacyPolicy:{approved:true,file:'fixture.md'},termsOfService:{approved:true,file:'terms.md'}},seo:{title:'Fixture Test',description:'Test only'}} satisfies ApplicationConfig;
+          EOF
+          printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="720"><rect width="360" height="720" fill="#3455f5"/></svg>' > public/assets/apps/fixture-test/test.svg
+          mkdir -p src/content/apps/fixture-test/legal
+          printf '%s\n' '---' 'version: 1.0.0' 'effectiveDate: 2020-01-01' '---' '## Fixture heading' '' 'Synthetic test content only.' > src/content/apps/fixture-test/legal/fixture.md
+          printf '%s\n' '' '[Safe link](https://example.com)' '' '[Unsafe](javascript:alert)' '' '[Data](data:text/html,test)' '' '<script>window.unsafe=true</script>' '' '<img src=x onerror=alert(1)>' >> src/content/apps/fixture-test/legal/fixture.md
+          mkdir -p src/content/apps/draft-test/legal
+          cat > src/content/apps/draft-test/config.ts <<'EOF'
+          import fixture from '../fixture-test/config';
+          import type {ApplicationConfig} from '@/lib/application-schema';
+          export default {...fixture,slug:'draft-test',name:'Draft Test',seo:{title:'Draft Test',description:'Draft fixture only'},status:'in-development',branding:{accent:'#3455f5',onAccent:'#ffffff'},screenshots:[],stores:{},legal:{privacyPolicy:{approved:false,file:'draft.md'}}} satisfies ApplicationConfig;
+          EOF
+          printf '%s' 'PRIVATE_DRAFT_TEST_MARKER' > src/content/apps/draft-test/legal/draft.md
+          cp src/content/apps/fixture-test/legal/fixture.md src/content/apps/fixture-test/legal/terms.md
+          npm run build
+          if grep -R -l 'PRIVATE_DRAFT_TEST_MARKER' out; then exit 1; fi
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory out &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8766/apps/fixture-test/ >/dev/null && break; sleep 1; done
+          node scripts/verify-landing-fixture.cjs
+          node scripts/verify-legal.cjs
+          node scripts/verify-seo.cjs http://127.0.0.1:8766 fixture
+          cd "$GITHUB_WORKSPACE"
+          test ! -e out/apps/fixture-test
+          git diff --exit-code
+      - name: Compressed release audits
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/design-tools/node_modules"
+          python3 scripts/serve-compressed.py 8768 out &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8768/ >/dev/null && break; sleep 1; done
+          curl -fsSI -H 'Accept-Encoding: gzip' http://127.0.0.1:8768/ | grep -i 'Content-Encoding: gzip'
+          npm install --prefix "$RUNNER_TEMP/lighthouse-tools" --no-save lighthouse@12.8.2
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          lh="$RUNNER_TEMP/lighthouse-tools/node_modules/.bin/lighthouse"
+          audit() {
+            "$lh" "$1" --chrome-flags="--headless --no-sandbox" --output=json --output-path="$2" --only-categories=performance,accessibility,best-practices,seo --quiet "${@:3}"
+          }
+          for mode in mobile desktop; do
+            preset=()
+            if [ "$mode" = desktop ]; then preset=(--preset=desktop); fi
+            for route in home apps pixelprep about contact legal; do
+              path="/$route/"; count=1
+              case "$route" in home) path=/; count=3;; apps) count=3;; pixelprep) path=/apps/pixelprep/; count=3;; esac
+              for attempt in $(seq 1 "$count"); do
+                audit "http://127.0.0.1:8768$path" "design-screenshots/release-compressed-$mode-$route-$attempt.json" "${preset[@]}"
+              done
+            done
+          done
+          test "$(find design-screenshots -name 'release-compressed-*.json' | wc -l)" -eq 24
+          node scripts/verify-performance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-verification
+          path: design-screenshots/
