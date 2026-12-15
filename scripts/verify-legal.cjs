@@ -4,7 +4,9 @@ const normal='http://127.0.0.1:8765',fixture='http://127.0.0.1:8766';
 await page.goto(normal+'/legal/');assert(await page.getByText('No application legal documents have been published yet.').isVisible());
 for(const kind of ['privacy-policy','terms-of-service'])assert.equal((await page.request.get(normal+'/apps/pixelprep/'+kind+'/')).status(),404);
 assert.equal((await page.request.get(fixture+'/apps/draft-test/privacy-policy/')).status(),404);
-await page.goto(fixture+'/legal/');assert.equal(await page.getByText('Draft Test',{exact:false}).count(),0);
+await page.goto(fixture+'/legal/');// The global app directory links registered apps, independently of legal approval.
+assert.equal(await page.locator('main').getByText('Draft Test',{exact:false}).count(),0);
+assert.equal(await page.locator('a[href^="/apps/draft-test/"]:not([href="/apps/draft-test/"])').count(),0);
 for(const [base,path,label] of [[normal,'/legal/','empty-directory'],[fixture,'/legal/','directory'],[fixture,'/apps/fixture-test/privacy-policy/','privacy'],[fixture,'/apps/fixture-test/terms-of-service/','terms']]){
  await page.goto(base+path);
  if(label==='privacy'||label==='terms'){assert(await page.getByRole('heading',{name:label==='privacy'?'Privacy policy':'Terms of service',level:1}).isVisible());assert(await page.getByRole('heading',{name:'Fixture heading'}).isVisible());assert(await page.getByText('Version 1.0.0',{exact:false}).isVisible());assert.equal(await page.locator('article script,article img,article a[href^="javascript:"],article a[href^="data:"]').count(),0);assert(await page.getByRole('link',{name:'Safe link'}).isVisible());}

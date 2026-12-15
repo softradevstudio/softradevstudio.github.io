@@ -10,3 +10,6 @@ Inspect src/styles/tokens.css, src/app/globals.css, src/components/layout/brand.
 Follow docs/DEVELOPMENT.md and report changed files, actual test results, blockers and approval requirements. Do not claim unrun tests passed.
 
 Keep Infinite Flow geometry synchronized across website, favicon, social and profile assets. Obtain owner approval before changing identity.
+
+
+V3 uses docs/DESIGN-SYSTEM.md and the browser checks in docs/DEVELOPMENT.md. Preserve both Google verification files. Defer performance certification.

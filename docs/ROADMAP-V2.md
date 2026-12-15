@@ -1,3 +1,5 @@
+> Historical V2 reference. Follow [V3 guidance](DESIGN-SYSTEM.md) for current work.
+
 # V2 roadmap
 M0 visual direction, M1 mockups, M2 design system and M3 homepage: owner approved.
 M4 application catalog and reusable landing pages: owner approved.

@@ -1,10 +1,214 @@
-import {applications,featuredApplications} from '@/lib/applications';
-import {ApplicationCard} from '@/components/applications/application-card';
-import {Badge,Card,Container} from '../ui/primitives';
-import {company,capabilities,principles} from '@/config/company';
-export function Hero(){return <section className="company-hero"><Container><div className="company-hero-grid"><div><Badge>Independent mobile app studio</Badge><h1>Everyday tools.<br/><span className="text-studio">Thoughtfully built.</span></h1><p className="company-lead">We create focused mobile applications that make everyday digital tasks simpler, wherever life takes you.</p><div className="studio-actions"><a className="studio-button" href="/apps/">Explore our apps</a><a className="studio-button secondary" href="/about/">Meet the studio</a></div></div><div className="company-art" aria-hidden="true"><svg viewBox="0 0 360 320" fill="none"><circle cx="180" cy="160" r="132" stroke="currentColor" opacity=".2"/><circle cx="180" cy="160" r="98" stroke="currentColor" opacity=".3"/><ellipse cx="180" cy="160" rx="155" ry="58" transform="rotate(-35 180 160)" stroke="currentColor" opacity=".5"/><rect x="122" y="102" width="116" height="116" rx="30" fill="#3455f5"/><path d="M210 129h-42a19 19 0 0 0 0 38h24a13 13 0 0 1 0 26h-42" stroke="white" strokeWidth="12" strokeLinecap="round"/><circle cx="301" cy="87" r="9" fill="currentColor"/><circle cx="61" cy="233" r="6" fill="currentColor"/></svg></div></div></Container></section>;}
-export function Products({all=false}:{all?:boolean}){const items=all?applications:featuredApplications;return <section id="products" className="company-section"><Container><div className="company-heading"><span className="company-kicker">Our applications</span><h2>Small tools. Real purpose.</h2><p>Focused products, built one at a time.</p></div><div className="grid gap-6">{items.map(app=><ApplicationCard key={app.slug} app={app}/>)}</div></Container></section>;}
-export function About(){return <section id="about" className="company-section company-tint"><Container><div className="company-heading"><span className="company-kicker">The studio</span><h2>Technology with intention.</h2><p>{company.name} is an independent studio focused on practical mobile software for a global audience.</p></div><div className="company-two"><Card><h3>Our mission</h3><p>{company.mission}</p></Card><Card><h3>Our vision</h3><p>{company.vision}</p></Card></div></Container></section>;}
-export function Capabilities(){return <section className="company-section"><Container><div className="company-heading"><span className="company-kicker">What we do</span><h2>From idea to useful product.</h2></div><div className="company-three">{capabilities.map((item,i)=><Card key={item.title}><span className="company-index">0{i+1}</span><h3>{item.title}</h3><p>{item.description}</p></Card>)}</div><div className="company-stack"><h3>Our development toolkit</h3><div className="studio-actions">{['React Native','Expo','TypeScript','React','Next.js'].map(x=><Badge key={x}>{x}</Badge>)}</div></div></Container></section>;}
-export function Philosophy(){return <section className="company-section company-tint"><Container><div className="company-heading"><span className="company-kicker">How we build</span><h2>Principles over noise.</h2></div><div className="company-three">{principles.map(item=><Card key={item.title}><h3>{item.title}</h3><p>{item.description}</p></Card>)}</div></Container></section>;}
-export function Contact(){return <section id="contact" className="company-section"><Container><div className="company-contact"><span className="company-kicker">Get in touch</span><h2>Good ideas start with a conversation.</h2><p>Questions, feedback or support? We would like to hear from you.</p><a className="studio-button" href={'mailto:'+company.support}>Email the studio</a><p className="company-email">{company.support}</p></div></Container></section>;}
+import { Container } from '../ui/primitives';
+import { company } from '@/config/company';
+import { applications } from '@/lib/applications';
+import { Explorer } from './explorer';
+import Image from 'next/image';
+
+export function Flow() {
+  return (
+    <div className="flow" aria-hidden="true">
+      <Image
+        src="/assets/flow.webp"
+        alt=""
+        width={1254}
+        height={1254}
+        loading="eager"
+      />
+    </div>
+  );
+}
+
+export function Story() {
+  return (
+    <section className="band tint" id="about">
+      <Container>
+        <div className="editorial">
+          <div>
+            <span className="eyebrow">Inside Softra</span>
+            <div className="echo" aria-hidden="true">
+              {Array.from({ length: 11 }, (_, i) => (
+                <i key={i} style={{ transform: 'rotate(' + i * 8 + 'deg)' }} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2>Why should a photo hold up an entire application?</h2>
+            <p className="lead">
+              You’ve filled in every field. Then the form rejects your photo
+              because the file is too large. Suddenly you’re switching between
+              tools and guessing how much to shrink it.
+            </p>
+            <p>
+              That last step is where we start. We build our own mobile
+              utilities around specific moments of friction, with the aim of
+              making everyday tasks easier for people around the world.
+            </p>
+            <a className="text-link" href="/about/">
+              Meet the studio ↗
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Process() {
+  return (
+    <section className="band">
+      <Container>
+        <div className="editorial">
+          <div>
+            <span className="eyebrow">Design & engineering</span>
+            <h2>How we build.</h2>
+          </div>
+          <ol className="steps">
+            {[
+              [
+                'Find the constraint',
+                'A file limit, a tiny screen, a slow connection. We start with the detail that makes a simple job difficult.',
+              ],
+              [
+                'Design the decision',
+                'We ask what someone needs to know before they act. A clear label or an honest explanation of a limit often helps more than another setting.',
+              ],
+              [
+                'Check the result',
+                'For PixelPrep, this means reading the finished file to check its size and dimensions. For this site, it means testing each layout with a keyboard and across browsers.',
+              ],
+            ].map(([title, body], i) => (
+              <li key={title}>
+                <span>0{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Explorer />
+      </Container>
+    </section>
+  );
+}
+
+export function FAQ({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
+  return (
+    <div className="answers">
+      {items.map(({ question, answer }) => (
+        <details key={question}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+export function Questions() {
+  return (
+    <section className="band tint">
+      <Container>
+        <div className="editorial">
+          <div>
+            <span className="eyebrow">Studio FAQ</span>
+            <h2>Good questions.</h2>
+          </div>
+          <FAQ
+            items={[
+              {
+                question: 'What does Softra Dev Studio make?',
+                answer:
+                  'We’re an independent software studio developing our own mobile utilities. Our first project, PixelPrep, focuses on preparing images for upload forms.',
+              },
+              {
+                question: 'Where can I download an app?',
+                answer:
+                  'Each app page lists its platforms and release status. Store links appear there when an app is published.',
+              },
+              {
+                question: 'Which platforms are you building for?',
+                answer:
+                  'PixelPrep is in development for Android. We have no iOS release to announce.',
+              },
+              {
+                question: 'Where can I find privacy information?',
+                answer:
+                  'Visit Legal for published privacy policies and terms, organized by app. You can also email the studio with questions about a particular product.',
+              },
+              {
+                question: 'How do I send feedback?',
+                answer:
+                  'Write to ' +
+                  company.support +
+                  ' with the app name and what you were trying to do. Please leave out personal documents and private images.',
+              },
+            ]}
+          />
+        </div>
+      </Container>
+    </section>
+  );
+}
+export function Closing() {
+  return (
+    <section className="closing">
+      <Container>
+        <div>
+          <span className="eyebrow">Get in touch</span>
+          <h2>What slows you down?</h2>
+          <p>Tell us about a task that takes too many steps.</p>
+          <a className="studio-button" href="/contact/">
+            Contact the studio
+          </a>
+        </div>
+      </Container>
+    </section>
+  );
+}
+export function Directory() {
+  return (
+    <nav aria-label="Application directory">
+      <span className="eyebrow">Applications</span>
+      {applications.map((a) => (
+        <a key={a.slug} href={'/apps/' + a.slug + '/'}>
+          {a.name}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export function LineStudy({ shape }: { shape: 'mail' | 'paper' | 'apps' }) {
+  const path = {
+    mail: 'M52 74H258V210H52ZM52 74L155 150 258 74M52 210L124 128M258 210L186 128',
+    paper:
+      'M89 40H192L228 76V232H89ZM192 40V76H228M111 109H202M111 141H202M111 173H179',
+    apps: 'M80 64Q60 64 60 84V155Q60 175 80 175H200Q220 175 220 155V84Q220 64 200 64ZM90 100H165M90 123H125',
+  }[shape];
+  return (
+    <svg
+      className="line-study"
+      aria-hidden="true"
+      viewBox="0 0 360 280"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {Array.from({ length: 10 }, (_, i) => (
+        <path
+          key={i}
+          d={path}
+          opacity={0.15 + i * 0.09}
+          transform={'translate(' + (10 - i) * 6 + ' ' + (10 - i) * 3 + ')'}
+        />
+      ))}
+    </svg>
+  );
+}

@@ -15,10 +15,22 @@ Commit intentional generated registry changes before the clean-diff check. npm a
 Existing verification includes scripts/verify-cross-browser.cjs for Chromium, Firefox and WebKit, desktop/mobile viewport checks and retained screenshots. Follow [release readiness](RELEASE-READINESS.md) before requesting deployment approval.
 
 
-M6: validate all twelve skills and brand assets; inspect actual browser artifact evidence. M5 inner-page checks are part of the mandatory suite.
 
-M7: verify current navigation semantics, both themes across all six public routes in Chromium, Firefox and WebKit, and retain legal fixture isolation. ESLint 9 and Node 20 action runtime deprecation warnings require a separate compatibility assessment before upgrades; do not change lockfiles or action versions speculatively. Manual physical-device and Claude Code runtime checks remain outstanding. Performance remains advisory until M8.
-
-
-M8–M9: fast automatic CI runs without Lighthouse. Manual release verification requires 24 compressed reports (three per primary route per device, one per supplementary route per device), median mobile performance >=90, desktop >=95, mobile LCP <=2500 ms, FCP <=1800 ms, median TBT <=200 ms; every audit CLS <=0.1 and accessibility, best practices and SEO >=95. Uncompressed and historical baseline audits are optional diagnostics. Resource budgets remain advisory. Never lower thresholds without explicit owner approval.
-Fast CI: .github/workflows/verify-redesign.yml. Release: .github/workflows/verify-release.yml. Diagnostics: .github/workflows/performance-diagnostics.yml. Initial certification is restricted to the approved predecessor push; manual dispatch becomes available after default-branch integration. Deployment remains separately authorized.
+## V3 local checks
+Run npm ls --all and npm audit --audit-level=high. Start python3 -m http.server 8765 --bind 127.0.0.1 --directory out in a separate terminal. Use an isolated temporary directory for the same test tools as CI.
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" --no-save playwright@1.56.1 axe-core@4.11.1
+export NODE_PATH="$tools/node_modules"
+"$tools/node_modules/.bin/playwright" install chromium firefox webkit
+mkdir -p design-screenshots
+node scripts/verify-v3-design.cjs
+node scripts/verify-design.cjs
+node scripts/verify-cross-browser.cjs
+node scripts/verify-seo.cjs http://127.0.0.1:8765
+node scripts/verify-assets.cjs
+bash scripts/verify-fixture.sh
+shasum -a 256 design-screenshots/*.png > design-screenshots/checksums
+shasum -a 256 -c design-screenshots/checksums
+```
+Inspect full pages and interaction details in both themes. Check widths 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920. Confirm mobile menu, focus, keyboard, motion preferences and contrast. Fixtures use a temporary copy on port 8766. Keep synthetic documents out of the real export. Fast CI runs Chromium. The Lighthouse and performance script unit tests use synthetic data only. Defer real performance audits and comparisons. Physical-device testing remains separate.

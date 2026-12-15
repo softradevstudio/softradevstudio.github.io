@@ -7,6 +7,9 @@ import {applicationSchema} from '../src/lib/application-schema.ts';
 import pixelprep from '../src/content/apps/pixelprep/config.ts';
 assert(applicationSchema.safeParse(pixelprep).success);
 const cases=[
+ ['invalid layout',{presentation:{hero:'unknown'}}],
+ ['duplicate section',{presentation:{order:['features','features']}}],
+ ['empty workflow',{workflow:['']}],
  ['invalid slug',{slug:'Bad Slug'}],
  ['invalid status',{status:'unknown'}],
  ['empty name',{name:''}],

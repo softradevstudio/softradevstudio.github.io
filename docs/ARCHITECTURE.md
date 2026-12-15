@@ -12,4 +12,5 @@ Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 and Zod 4. Node 22, 
 ## Constraints
 No runtime SSR, server actions, ISR or image optimization server. Legal routes use an internal not-found sentinel when empty; excluded from sitemap. Fonts are self-hosted at build time. Keep internal links prefetch disabled unless measured evidence supports changing it. Do not introduce proposed but uninstalled libraries without approval.
 
-V2 uses shared editorial pages, registry-driven product artwork and landing components, and static Infinite Flow brand assets. See [brand guidelines](BRAND-GUIDELINES.md).
+
+V3 uses server-rendered company sections and product pages. Client boundaries handle theme storage, the technology switch, crop study, disclosures and gallery controls. Pass only public values into interactive components. The ordered sections in src/components/applications/application-landing.tsx use the validated schema and append omitted keys with content. The public export includes both Google verification files unchanged. See [brand guidelines](BRAND-GUIDELINES.md).

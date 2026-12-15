@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/');
  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
- for(const width of [320,390,768,1440,1920]){
+ for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
@@ -36,7 +36,7 @@ const assert = require('node:assert/strict');
   console.log('PASS route',route);
  }
  await page.goto('http://127.0.0.1:8765/apps/');
- for(const width of [320,390,768,1440]){
+ for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
@@ -62,9 +62,9 @@ const assert = require('node:assert/strict');
  assert.equal(await availability.innerText(),'In development');
  assert.equal(await page.getByRole('heading',{name:'About PixelPrep'}).count(),1);
  assert.equal(await page.getByRole('heading',{name:'Support for PixelPrep'}).count(),1);
- assert.equal(await page.locator('.app-gallery,.app-store-button,.app-faq').count(),0);
+ assert.equal(await page.locator('.app-gallery,.app-store-button').count(),0);
  assert.equal(await page.getByRole('navigation',{name:'Application legal documents'}).count(),0);
- for(const width of [320,390,768,1440]){
+ for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const theme of ['light','dark']){
    const toggle=page.getByRole('button',{name:'Dark mode'});
@@ -82,7 +82,7 @@ const assert = require('node:assert/strict');
   await page.goto('http://127.0.0.1:8765'+route);
   assert.equal(await page.locator('h1').count(),1);
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-  for(const width of [320,390,768,1440]){
+  for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
    await page.setViewportSize({width,height:900});
    for(const theme of ['light','dark']){
     const toggle=page.getByRole('button',{name:'Dark mode'});
@@ -92,7 +92,7 @@ const assert = require('node:assert/strict');
     const audit=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));
     assert.equal(audit.violations.length,0,JSON.stringify(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
     await page.screenshot({path:'design-screenshots/m5-'+label+'-'+width+'-'+theme+'.png',fullPage:true});
-    console.log('PASS M5',label,width,theme);
+    console.log('PASS secondary',label,width,theme);
    }
   }
  }

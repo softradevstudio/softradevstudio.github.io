@@ -10,9 +10,13 @@ for(const [name,engine] of Object.entries(process.env.VERIFY_FAST==='1'?{chromiu
  for(const width of [390,1440]){
  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width===390});
  try{
+ // Routing disables the HTTP cache, so repeated navigations must return a fresh 200.
+ await context.route('**/*',route=>route.continue());
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/');
- await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
+ // macOS WebKit uses Option-Tab to include links in sequential focus.
+ const focusKey = name==='webkit' && process.platform==='darwin' ? 'Alt+Tab' : 'Tab';
+ await page.keyboard.press(focusKey);assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Skip to content');
  await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='main');
  const toggle=page.getByRole('button',{name:'Dark mode'});if((await toggle.getAttribute('aria-pressed'))!=='true')await toggle.click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  if(width===390){await page.locator('.company-mobile-menu summary').click();await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Apps'}).click();}
