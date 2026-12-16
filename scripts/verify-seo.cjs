@@ -93,7 +93,9 @@ const assert = require('node:assert/strict');
     assert.equal(bytes.readUInt32BE(20), 630);
     if (bytes.length >= 500000)
       console.warn('Advisory social image budget exceeded:', bytes.length);
-    assert.equal((await page.request.get(base + '/app-ads.txt')).status(), 404);
+    const appAds = await page.request.get(base + '/app-ads.txt');
+    assert.equal(appAds.status(), 200);
+    assert.equal(await appAds.text(), 'google.com, pub-4281501385279944, DIRECT, f08c47fec0942fa0\n');
     await page.goto(base + '/404.html');
     assert(
       await page.getByRole('heading', { name: 'Page not found' }).isVisible(),

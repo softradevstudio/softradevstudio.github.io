@@ -50,6 +50,9 @@ jobs:
           test -f out/404.html
           test -f out/sitemap.xml
           test -f out/robots.txt
+          test -f out/app-ads.txt
+          cmp public/app-ads.txt out/app-ads.txt
+          printf '%s\n' 'google.com, pub-4281501385279944, DIRECT, f08c47fec0942fa0' | cmp - out/app-ads.txt
           test -d out/_next
           test ! -e out/apps/fixture-test
           test ! -e out/apps/draft-test

@@ -4,7 +4,7 @@ The V3 design milestone uses .github/workflows/verify-redesign.yml on the featur
 
 ## Design acceptance
 - Check the exact candidate CI run. Review actual screenshot files and their checksums, including populated fixture and cross-browser captures. Check typography, both themes, focus, reduced motion, mobile navigation and gallery.
-- Confirm the real export excludes synthetic data and drafts. Confirm Google ownership bytes, canonical paths, robots, XML, support, product evidence and accurate availability. Keep store links and app-ads.txt absent until authorized.
+- Confirm the real export excludes synthetic data and drafts. Confirm Google ownership bytes, canonical paths, robots, XML, support, product evidence and accurate availability. Keep store links absent until authorized. Verify the owner-approved app-ads.txt record in the static export and after deployment.
 - Record physical-device and assistive technology testing separately from browser automation.
 
 ## Future performance certification
