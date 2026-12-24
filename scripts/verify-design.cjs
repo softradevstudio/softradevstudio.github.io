@@ -63,7 +63,7 @@ const assert = require('node:assert/strict');
  assert.equal(await page.getByRole('heading',{name:'About PixelPrep'}).count(),1);
  assert.equal(await page.getByRole('heading',{name:'Support for PixelPrep'}).count(),1);
  assert.equal(await page.locator('.app-gallery,.app-store-button').count(),0);
- assert.equal(await page.getByRole('navigation',{name:'Application legal documents'}).count(),0);
+ assert.equal(await page.getByRole('navigation',{name:'Application legal documents'}).getByRole('link').count(),2);
  for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
   for(const theme of ['light','dark']){

@@ -55,7 +55,10 @@ export default {
   ],
   stores: {},
   support: 'softradevstudio.support@gmail.com',
-  legal: {},
+  legal: {
+    privacyPolicy: { approved: true, file: 'privacy-policy.md' },
+    termsOfService: { approved: true, file: 'terms-of-service.md' },
+  },
   seo: {
     title: 'PixelPrep | Softra Dev Studio',
     description:

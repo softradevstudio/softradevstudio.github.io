@@ -21,7 +21,7 @@ const cases=[
  ['premature store',{stores:{googlePlay:'https://play.google.com/store/apps/details?id=test'}}],
  ['insecure store',{status:'published',stores:{googlePlay:'http://example.com'},legal:{privacyPolicy:{approved:true,file:'privacy.md'}}}],
  ['published without store',{status:'published'}],
- ['published without privacy',{status:'published',stores:{googlePlay:'https://play.google.com/store/apps/details?id=test'}}],
+ ['published without privacy',{status:'published',stores:{googlePlay:'https://play.google.com/store/apps/details?id=test'},legal:{}}],
  ['unknown field',{unexpected:true}]
 ];
 for(const [name,patch] of cases){assert(!applicationSchema.safeParse({...pixelprep,...patch}).success,name);console.log('PASS schema',name);}
