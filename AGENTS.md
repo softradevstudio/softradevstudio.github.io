@@ -12,3 +12,21 @@ Run node scripts/verify-docs.mjs, npm run typecheck, npm run lint, npm run build
 ## V3
 Use docs/DESIGN-SYSTEM.md and docs/BRAND-GUIDELINES.md. Preserve Infinite Flow, the app registry, canonical routes, support address and both public/google*.html files byte for byte. Do not change account settings. Validate app facts against current product evidence. Clearly label conceptual art.
 Run essential checks in docs/DEVELOPMENT.md, inspect actual screenshot files and verify checksums. Use .github/workflows/verify-redesign.yml for the feature push. Stop and report a failed run before any corrective commit. Performance audits, benchmarks and release workflows are deferred for V3 design. Keep future thresholds in docs/RELEASE-READINESS.md. Never lower them without owner approval.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
