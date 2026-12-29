@@ -46,13 +46,9 @@ const base = 'http://127.0.0.1:8765';
       'none',
     );
     await page.locator('.flow img').evaluate((el) => el.decode());
-    const crop = page.getByRole('button', { name: 'Square crop' });
-    await crop.focus();
-    await page.keyboard.press('Space');
-    assert.equal(await crop.getAttribute('aria-pressed'), 'true');
-    await page
-      .locator('.study')
-      .screenshot({ path: 'design-screenshots/crop.png' });
+    const icon = page.locator('.portfolio-card img[alt="PixelPrep"]');
+    await icon.scrollIntoViewIfNeeded();
+    await icon.evaluate((el) => el.decode());
     await page.getByRole('button', { name: 'Web', exact: true }).click();
     assert(
       await page
@@ -72,10 +68,6 @@ const base = 'http://127.0.0.1:8765';
       await page.keyboard.press('Enter');
       assert(!(await faq.locator('p').isVisible()));
     }
-    const slider = page.getByRole('slider',{name:'Adjust width'});
-    await slider.focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await slider.inputValue(),'210');
     await page.locator('.features summary').nth(1).click();
     assert(await page.locator('.features p').nth(1).isVisible());
     await page

@@ -4,40 +4,61 @@ export default {
   name: 'PixelPrep',
   tagline: 'A better fit for upload forms.',
   shortDescription:
-    'Prepare a photo for the file size and dimensions a form asks for, right on Android.',
+    'Resize, compress and convert images to the size, pixels and format a form asks for.',
   description:
-    'A form might ask for a JPEG under 50 KB and exactly 200 × 230 pixels. PixelPrep is being built to handle those constraints together. Its image engine checks the file it produces, so a target and the actual result can be compared.',
-  category: 'Utilities',
+    'A form might ask for a JPG under 50 KB and exactly 200 × 230 pixels. Enter those rules, and PixelPrep fits the image to them, then reads the finished file to check each one. It also has tools for ID photos, signatures, private details and everyday edits. Your original image stays as it is.',
+  category: 'Photography',
   status: 'in-development',
   platforms: ['android'],
   featured: true,
-  branding: { accent: '#0b6e99', secondary: '#7cc4e3', onAccent: '#ffffff' },
+  branding: {
+    accent: '#c46d43',
+    onAccent: '#1c1b19',
+    icon: '/assets/apps/pixelprep/icon.svg',
+    logo: '/assets/apps/pixelprep/logo.svg',
+  },
   presentation: {
-    artwork: 'landscape',
-    action: 'Explore the engine',
+    artwork: 'symbol',
+    action: 'See the tools',
     order: ['features', 'useCases', 'privacy', 'faq'],
   },
   screenshots: [],
   features: [
     {
-      title: 'File size',
+      title: 'Meet requirements',
       description:
-        'The engine tests different quality settings against a size limit. Some limits are too tight for the image, so a match is never guaranteed.',
+        'Set a file size range, pixel dimensions and format together. The result shows which rules the finished file passed. If a target can’t be reached, you see the closest result.',
     },
     {
-      title: 'Dimensions',
+      title: 'Compress, resize and convert',
       description:
-        'The engine calculates how to crop and resize a photo to the requested width and height.',
+        'Compress to a target such as 200 KB, or resize by pixels or percent. Open JPG, PNG, WebP and HEIC images, and save as JPG, PNG or WebP.',
     },
     {
-      title: 'Output check',
+      title: 'Crop, rotate and flip',
       description:
-        'A separate check reads the resulting file and compares its format, size and dimensions with the requirements.',
+        'Crop freely or to a set ratio, then turn or mirror the image.',
+    },
+    {
+      title: 'ID photos and signatures',
+      description:
+        'Frame a portrait to a print size such as 35 × 45 mm, and lay out copies on 4 × 6 in, A4 or Letter paper. Turn a photo of a signature into a clean image with a transparent background.',
+    },
+    {
+      title: 'Hide private details',
+      description:
+        'Cover an account number or address with a solid block, and remove location and camera details. Pixelate and blur are there for looks, not for privacy.',
+    },
+    {
+      title: 'Watermark, stitch and split',
+      description:
+        'Add a text or logo watermark, join screenshots into one image, or cut one image into equal pieces.',
     },
   ],
   useCases: [
-    'Prepare a portrait for a form with fixed pixel dimensions.',
-    'Work within an attachment size limit.',
+    'Fit a portrait to a form’s pixel dimensions and file size limit.',
+    'Cover the address on a booking before sharing a screenshot.',
+    'Resize up to 20 photos at once, and save the settings as a preset.',
   ],
   privacy:
     'Your images are processed on your device. No account or image uploads required.',
@@ -48,9 +69,19 @@ export default {
         'PixelPrep is in development for Android. There is no public download or confirmed launch date.',
     },
     {
-      question: 'Will every photo meet every limit?',
+      question: 'Does PixelPrep change my original image?',
       answer:
-        'Some combinations of size and image dimensions are impractical. The engine checks the output against the target. The site receiving the file may also apply its own rules.',
+        'No. PixelPrep works on its own copy and saves each result as a separate file.',
+    },
+    {
+      question: 'Will every image meet every limit?',
+      answer:
+        'Not every one. Some file sizes are too small for the dimensions you need. PixelPrep checks the rules you enter, but the site receiving the file may apply others.',
+    },
+    {
+      question: 'Are ID photos guaranteed to be accepted?',
+      answer:
+        'No. PixelPrep helps with the size and framing. It doesn’t confirm that a photo meets passport, visa or other official rules, so check those for your document.',
     },
   ],
   stores: {},
@@ -62,6 +93,6 @@ export default {
   seo: {
     title: 'PixelPrep | Softra Dev Studio',
     description:
-      'Explore PixelPrep, an Android utility in development for preparing photos to meet upload size and dimension requirements.',
+      'Explore PixelPrep, an Android app in development for resizing, compressing, cropping and converting images to meet upload requirements.',
   },
 } satisfies ApplicationConfig;
