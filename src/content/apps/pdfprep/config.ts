@@ -1,12 +1,12 @@
 import type { ApplicationConfig } from '@/lib/application-schema';
 export default {
-  slug: 'pdfkit',
-  name: 'PDFKit',
+  slug: 'pdfprep',
+  name: 'PDFPrep',
   tagline: 'Your documents. Your control.',
   shortDescription:
     'Scan, edit, sign and protect PDFs right on your Android phone.',
   description:
-    'A PDF often needs one more thing before you can send it: a missing page, a signature, a smaller file. PDFKit is being built to handle those jobs in one app. Its tools work on your device, and the files you start with stay as they are.',
+    'A PDF often needs one more thing before you can send it: a missing page, a signature, a smaller file. PDFPrep is being built to handle those jobs in one app. Its tools work on your device, and the files you start with stay as they are.',
   category: 'Productivity',
   status: 'in-development',
   platforms: ['android'],
@@ -15,8 +15,8 @@ export default {
     accent: '#b82f46',
     secondary: '#f07889',
     onAccent: '#ffffff',
-    icon: '/assets/apps/pdfkit/icon.svg',
-    logo: '/assets/apps/pdfkit/logo.svg',
+    icon: '/assets/apps/pdfprep/icon.svg',
+    logo: '/assets/apps/pdfprep/logo.svg',
   },
   presentation: {
     artwork: 'symbol',
@@ -65,19 +65,19 @@ export default {
     'Your documents are processed on your device. No account or document uploads required.',
   faq: [
     {
-      question: 'Can I download PDFKit yet?',
+      question: 'Can I download PDFPrep yet?',
       answer:
-        'PDFKit is in development for Android. There is no public download or confirmed launch date.',
+        'PDFPrep is in development for Android. There is no public download or confirmed launch date.',
     },
     {
-      question: 'Does PDFKit change my original file?',
+      question: 'Does PDFPrep change my original file?',
       answer:
-        'No. PDFKit works on its own copy and saves each result as a separate file.',
+        'No. PDFPrep works on its own copy and saves each result as a separate file.',
     },
     {
       question: 'Will it work with every PDF?',
       answer:
-        'Not every one. Very large files and some features, such as existing digital signatures, limit which tools can be used. PDFKit explains why when a tool isn’t available.',
+        'Not every one. Very large files and some features, such as existing digital signatures, limit which tools can be used. PDFPrep explains why when a tool isn’t available.',
     },
   ],
   stores: {},
@@ -87,8 +87,8 @@ export default {
     termsOfService: { approved: true, file: 'terms-of-service.md' },
   },
   seo: {
-    title: 'PDFKit | Softra Dev Studio',
+    title: 'PDFPrep | Softra Dev Studio',
     description:
-      'Explore PDFKit, an Android app in development for scanning, editing, signing and protecting PDFs on your device.',
+      'Explore PDFPrep, an Android app in development for scanning, editing, signing and protecting PDFs on your device.',
   },
 } satisfies ApplicationConfig;

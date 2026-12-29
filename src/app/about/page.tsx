@@ -14,7 +14,7 @@ export default function AboutPage() {
             <h1>We build for the small moments.</h1>
             <p className="lead">
               Softra Dev Studio is an independent software studio. We design and
-              develop our own mobile apps, starting with PixelPrep and PDFKit for
+              develop our own mobile apps, starting with PixelPrep and PDFPrep for
               Android.
             </p>
           </div>

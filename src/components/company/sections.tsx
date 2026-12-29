@@ -123,7 +123,7 @@ export function Questions() {
               {
                 question: 'What does Softra Dev Studio make?',
                 answer:
-                  'We’re an independent software studio developing our own mobile utilities. PixelPrep prepares images for upload forms. PDFKit scans, edits and protects PDFs.',
+                  'We’re an independent software studio developing our own mobile utilities. PixelPrep prepares images for upload forms. PDFPrep scans, edits and protects PDFs.',
               },
               {
                 question: 'Where can I download an app?',
@@ -133,7 +133,7 @@ export function Questions() {
               {
                 question: 'Which platforms are you building for?',
                 answer:
-                  'PixelPrep and PDFKit are in development for Android. We have no iOS release to announce.',
+                  'PixelPrep and PDFPrep are in development for Android. We have no iOS release to announce.',
               },
               {
                 question: 'Where can I find privacy information?',

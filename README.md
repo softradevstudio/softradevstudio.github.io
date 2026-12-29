@@ -1,5 +1,5 @@
 # Softra Dev Studio
-Independent mobile app studio website. PixelPrep and PDFKit are currently in development.
+Independent mobile app studio website. PixelPrep and PDFPrep are currently in development.
 ## Development
 Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to export to out/; preview with `python3 -m http.server 8765 --directory out`.
 ## Guides

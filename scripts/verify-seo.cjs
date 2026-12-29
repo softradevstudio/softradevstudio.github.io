@@ -18,9 +18,9 @@ const assert = require('node:assert/strict');
       '/apps/pixelprep/',
       '/apps/pixelprep/privacy-policy/',
       '/apps/pixelprep/terms-of-service/',
-      '/apps/pdfkit/',
-      '/apps/pdfkit/privacy-policy/',
-      '/apps/pdfkit/terms-of-service/',
+      '/apps/pdfprep/',
+      '/apps/pdfprep/privacy-policy/',
+      '/apps/pdfprep/terms-of-service/',
       ...(fixture
         ? [
             '/apps/fixture-test/',
